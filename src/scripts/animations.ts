@@ -148,7 +148,7 @@ function initReveal() {
         duration: 0.8,
         ease: "power3.out",
         stagger: 0.12,
-        overwrite: true,
+        overwrite: "auto",
       }),
   });
 }
