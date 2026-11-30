@@ -234,23 +234,25 @@ function initRotatingWords(startDelay = 0) {
   return () => restores.forEach(fn => fn());
 }
 
-/** Títulos que se llenan de color (tinta) mientras se hace scroll. */
+/**
+ * Títulos que se llenan de tinta al aparecer en pantalla. Se reproduce una
+ * sola vez y completo, para que nunca quede a medias si se deja de hacer scroll.
+ */
 function initInkText() {
   gsap.utils.toArray<HTMLElement>("[data-ink]").forEach(el => {
-    gsap.fromTo(
-      el,
-      { "--ink": "0%" },
-      {
-        "--ink": "100%",
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 90%",
-          end: "top 55%",
-          scrub: 0.4,
-        },
-      }
-    );
+    gsap.set(el, { "--ink": "0%" });
+    ScrollTrigger.create({
+      trigger: el,
+      start: "top 85%",
+      once: true,
+      onEnter: () =>
+        gsap.to(el, {
+          "--ink": "100%",
+          delay: Math.max(0, (revealNotBefore - performance.now()) / 1000) + 0.3,
+          duration: 0.9,
+          ease: "power2.inOut",
+        }),
+    });
   });
 }
 
