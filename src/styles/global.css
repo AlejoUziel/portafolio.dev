@@ -74,9 +74,118 @@ body::before {
     box-shadow, translate;
 }
 
+/* Brillo ambiental detrás del hero */
+.hero-glow {
+  position: absolute;
+  z-index: -1;
+  inset: -4rem -2rem auto auto;
+  width: min(28rem, 80vw);
+  aspect-ratio: 1;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--accent) 35%, transparent),
+    transparent 65%
+  );
+  filter: blur(40px);
+  opacity: 0.55;
+  animation: hero-glow-drift 14s ease-in-out infinite alternate;
+}
+[data-theme="dark"] .hero-glow {
+  opacity: 0.35;
+}
+@keyframes hero-glow-drift {
+  to {
+    translate: -6rem 3rem;
+    scale: 1.15;
+  }
+}
+
+/* Flecha que avanza al pasar el mouse por el CTA principal */
+.btn-primary svg {
+  transition: translate 0.2s ease;
+}
+.btn-primary:hover svg {
+  translate: 4px 0;
+}
+
+/* Tinta que llena el título al hacer scroll (GSAP mueve --ink) */
+.js-anim [data-ink] {
+  --ink: 0%;
+  color: transparent;
+  background-image:
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(
+      color-mix(in srgb, var(--foreground) 30%, transparent),
+      color-mix(in srgb, var(--foreground) 30%, transparent)
+    );
+  background-size:
+    var(--ink) 100%,
+    100% 100%;
+  background-repeat: no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  width: fit-content;
+}
+
+/* Botón con relleno de tinta desde el punto donde entra el cursor */
+.btn-secondary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn-secondary::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--ink-x, 50%);
+  top: var(--ink-y, 50%);
+  width: 250%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: var(--accent);
+  translate: -50% -50%;
+  scale: 0;
+  transition: scale 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  color: var(--accent-foreground);
+}
+.btn-secondary:hover::before,
+.btn-secondary:focus-visible::before {
+  scale: 1;
+}
+
+/* Tarjetas arrastrables */
+.drag-hint {
+  display: none;
+}
+.js-drag .drag-hint {
+  display: block;
+}
+.js-drag [data-drag] {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.js-drag [data-drag].is-dragging {
+  cursor: grabbing;
+  z-index: 10;
+  box-shadow: 0 24px 48px -12px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   #scroll-progress {
     display: none;
+  }
+  .btn-secondary::before {
+    transition: none;
+  }
+  .hero-glow {
+    animation: none;
   }
 }
 

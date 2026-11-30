@@ -9,10 +9,13 @@ const contactPath = getRelativeLocaleUrl(locale, "contacto");
 ---
 
 <section id="precios" class="mt-12">
-  <h2 class="text-2xl font-semibold tracking-wide">Precios</h2>
+  <h2 class="text-2xl font-semibold tracking-wide" data-ink>Precios</h2>
   <p class="mt-3">
     Un buen sitio web no es un gasto, es una inversión: trabaja por tu negocio
     las 24 horas, los 365 días del año.
+  </p>
+  <p class="drag-hint text-muted-foreground mt-2 text-xs" aria-hidden="true">
+    ✦ Arrastra las tarjetas
   </p>
 
   <ul class="mt-10 grid gap-6 md:grid-cols-3">
@@ -21,6 +24,7 @@ const contactPath = getRelativeLocaleUrl(locale, "contacto");
         <li
           data-animate="reveal"
           data-tilt
+          data-drag
           class:list={[
             "relative flex flex-col rounded-2xl border-2 p-6",
             plan.featured

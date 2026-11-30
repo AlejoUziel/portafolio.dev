@@ -1,8 +1,10 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { Draggable } from "gsap/Draggable";
+import { InertiaPlugin } from "gsap/InertiaPlugin";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger, SplitText, Draggable, InertiaPlugin);
 
 /**
  * Animaciones del sitio con GSAP.
@@ -14,6 +16,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  *   data-count="16000"         → número que cuenta hacia arriba
  *   data-tilt                  → tarjeta con inclinación 3D al pasar el mouse
  *   data-magnetic              → botón que sigue al cursor
+ *   data-ink                   → título que se llena de tinta con el scroll
+ *   data-drag                  → tarjeta que se arrastra y regresa con rebote
  *
  * El elemento <html> recibe la clase `js-anim` (ver Layout.astro), que oculta
  * los elementos animados hasta que GSAP los muestra para evitar parpadeos.
@@ -191,10 +195,151 @@ function initScrollProgress() {
   );
 }
 
+/**
+ * Palabra que rota (data-rotate="a,b,c"): sale hacia arriba y entra la
+ * siguiente desde abajo. Devuelve su limpieza.
+ */
+function initRotatingWords(startDelay = 0) {
+  const restores: (() => void)[] = [];
+  gsap.utils.toArray<HTMLElement>("[data-rotate]").forEach(el => {
+    const words = (el.dataset.rotate ?? "")
+      .split(",")
+      .map(w => w.trim())
+      .filter(Boolean);
+    if (words.length < 2) return;
+    const original = el.textContent;
+    let i = 0;
+
+    const tl = gsap.timeline({
+      delay: startDelay + 2,
+      repeat: -1,
+      repeatDelay: 2,
+    });
+    tl.to(el, { yPercent: -100, autoAlpha: 0, duration: 0.35, ease: "power2.in" })
+      .call(() => {
+        i = (i + 1) % words.length;
+        el.textContent = words[i];
+      })
+      .fromTo(
+        el,
+        { yPercent: 100, autoAlpha: 0 },
+        { yPercent: 0, autoAlpha: 1, duration: 0.45, ease: "power3.out" }
+      );
+    restores.push(() => {
+      tl.kill();
+      el.textContent = original;
+    });
+  });
+
+  return () => restores.forEach(fn => fn());
+}
+
+/** Títulos que se llenan de color (tinta) mientras se hace scroll. */
+function initInkText() {
+  gsap.utils.toArray<HTMLElement>("[data-ink]").forEach(el => {
+    gsap.fromTo(
+      el,
+      { "--ink": "0%" },
+      {
+        "--ink": "100%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 90%",
+          end: "top 55%",
+          scrub: 0.4,
+        },
+      }
+    );
+  });
+}
+
+/** Relleno de tinta de los botones: nace donde entra y sale el cursor. */
+function initInkButtons(signal: AbortSignal) {
+  const setOrigin = (e: PointerEvent) => {
+    const btn = e.currentTarget as HTMLElement;
+    const r = btn.getBoundingClientRect();
+    btn.style.setProperty("--ink-x", `${e.clientX - r.left}px`);
+    btn.style.setProperty("--ink-y", `${e.clientY - r.top}px`);
+  };
+  document.querySelectorAll<HTMLElement>(".btn-secondary").forEach(btn => {
+    btn.addEventListener("pointerenter", setOrigin, { signal });
+    btn.addEventListener("pointerleave", setOrigin, { signal });
+  });
+}
+
+/**
+ * Tarjetas arrastrables: se pueden lanzar y vuelven a su lugar con rebote.
+ * Con mouse se mueven libremente; en pantallas táctiles solo en horizontal
+ * para no bloquear el scroll vertical. Devuelve su limpieza.
+ */
+function initDraggable(finePointer: boolean) {
+  const cards = gsap.utils.toArray<HTMLElement>("[data-drag]");
+  if (!cards.length) return () => {};
+  const root = document.documentElement;
+  root.classList.add("js-drag");
+
+  const draggables = cards.flatMap(card => {
+    const rotate = gsap.quickTo(card, "rotation", {
+      duration: 0.4,
+      ease: "power3",
+    });
+    const goHome = () => {
+      card.classList.remove("is-dragging");
+      rotate(0);
+      gsap.to(card, {
+        x: 0,
+        y: 0,
+        rotationX: 0,
+        rotationY: 0,
+        duration: 1.1,
+        ease: "elastic.out(1, 0.45)",
+        overwrite: "auto",
+      });
+    };
+
+    return Draggable.create(card, {
+      type: finePointer ? "x,y" : "x",
+      inertia: true,
+      edgeResistance: 0.65,
+      dragResistance: 0.05,
+      zIndexBoost: true,
+      minimumMovement: 6,
+      onPress() {
+        gsap.killTweensOf(card, "x,y");
+      },
+      onDragStart() {
+        card.classList.add("is-dragging");
+        gsap.to(card, { rotationX: 0, rotationY: 0, duration: 0.2 });
+      },
+      onDrag() {
+        // Se inclina según la velocidad horizontal, como una carta en la mano.
+        const vx = InertiaPlugin.getVelocity(card, "x") ?? 0;
+        rotate(gsap.utils.clamp(-12, 12, vx / 80));
+      },
+      onRelease() {
+        if (!this.isThrowing) goHome();
+      },
+      onThrowComplete: goHome,
+      // Mantiene la inercia breve para que la tarjeta no salga de la vista.
+      throwResistance: 2500,
+      maxDuration: 0.6,
+    });
+  });
+
+  return () => {
+    draggables.forEach(d => d.kill());
+    gsap.set(cards, { clearProps: "x,y,rotation,zIndex" });
+    root.classList.remove("js-drag");
+  };
+}
+
 /** Interacciones solo para dispositivos con mouse. Devuelve su limpieza. */
 function initPointerEffects() {
   const controller = new AbortController();
   const { signal } = controller;
+
+  initInkButtons(signal);
 
   gsap.utils.toArray<HTMLElement>("[data-tilt]").forEach(card => {
     gsap.set(card, { transformPerspective: 800 });
@@ -208,6 +353,7 @@ function initPointerEffects() {
     });
 
     const move = (e: PointerEvent) => {
+      if (card.classList.contains("is-dragging")) return;
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
@@ -269,8 +415,13 @@ function init() {
       initReveal();
       initCounters();
       initScrollProgress();
+      initInkText();
+      const dragCleanup = initDraggable(Boolean(finePointer));
+      const rotateCleanup = initRotatingWords(introDelay);
       const pointerCleanup = finePointer ? initPointerEffects() : undefined;
       return () => {
+        rotateCleanup();
+        dragCleanup();
         pointerCleanup?.();
         root.classList.remove(INTRO_CLASS);
       };

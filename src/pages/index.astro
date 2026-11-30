@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import IconRss from "@/assets/icons/IconRss.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
@@ -104,7 +105,22 @@ const structuredData = {
     data-home-path={homePath}
     class="app-layout my-1"
   >
-    <section id="hero" class="border-border border-b pt-8 pb-10">
+    <section id="hero" class="border-border relative isolate border-b pt-8 pb-10">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <a
+        href={contactPath}
+        class="border-accent/40 bg-accent/10 text-foreground hover:border-accent inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium transition"
+        data-animate="hero"
+      >
+        <span class="relative flex size-2">
+          <span
+            class="bg-accent absolute inline-flex size-full animate-ping rounded-full opacity-75 motion-reduce:animate-none"
+          ></span>
+          <span class="bg-accent relative inline-flex size-2 rounded-full"
+          ></span>
+        </span>
+        Disponible para nuevos proyectos
+      </a>
       <div class="flex items-center gap-3">
         <h1
           data-animate="hero-title"
@@ -128,6 +144,17 @@ const structuredData = {
           <span class="sr-only">RSS Feed</span>
         </a>
       </div>
+
+      <p class="mb-3 text-2xl font-semibold sm:text-3xl" data-animate="hero">
+        Sitios web que
+        <span class="sr-only">convierten, reservan y venden</span>
+        <span
+          aria-hidden="true"
+          class="text-accent ms-[0.4em] inline-block overflow-hidden pe-1 align-bottom italic"
+          data-rotate="convierten,reservan,venden,posicionan"
+          >convierten</span
+        >
+      </p>
 
       <p class="text-lg" data-animate="hero">
         Desarrollador web desde <strong>Roatán, Islas de la Bahía</strong>.
@@ -168,7 +195,7 @@ const structuredData = {
     </section>
 
     <section id="sobre-mi" class="border-border border-b pt-12 pb-10">
-      <h2 class="text-2xl font-semibold tracking-wide" data-animate="reveal">
+      <h2 class="text-2xl font-semibold tracking-wide" data-ink data-animate="reveal">
         Sobre mí
       </h2>
       <div class="mt-4 space-y-3" data-animate="reveal">
@@ -195,7 +222,7 @@ const structuredData = {
     </section>
 
     <section id="proyectos" class="border-border border-b pt-12 pb-10">
-      <h2 class="text-2xl font-semibold tracking-wide" data-animate="reveal">
+      <h2 class="text-2xl font-semibold tracking-wide" data-ink data-animate="reveal">
         Proyectos
       </h2>
       <ul class="mt-6 grid gap-6 sm:grid-cols-2">
@@ -204,8 +231,33 @@ const structuredData = {
             <li
               data-animate="reveal"
               data-tilt
-              class="border-border bg-background hover:border-accent/60 flex flex-col rounded-xl border-2 transition hover:shadow-lg"
+              class="group border-border bg-background hover:border-accent/60 flex flex-col overflow-hidden rounded-xl border-2 transition hover:shadow-lg"
             >
+              <a
+                href={project.url ?? contactPath}
+                target={project.url ? "_blank" : undefined}
+                rel={project.url ? "noopener noreferrer" : undefined}
+                tabindex="-1"
+                aria-hidden="true"
+                class="border-border bg-muted block border-b"
+              >
+                <div class="flex gap-1.5 px-3 py-2">
+                  <span class="size-2.5 rounded-full bg-red-400/80" />
+                  <span class="size-2.5 rounded-full bg-yellow-400/80" />
+                  <span class="size-2.5 rounded-full bg-green-400/80" />
+                </div>
+                <div class="aspect-[16/10] overflow-hidden">
+                  <Image
+                    src={project.image}
+                    alt=""
+                    widths={[480, 800, 1200]}
+                    sizes="(min-width: 640px) 360px, 100vw"
+                    format="webp"
+                    quality={80}
+                    class="size-full object-cover object-top transition duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                  />
+                </div>
+              </a>
               <div class="flex flex-1 flex-col p-5">
                 <h3 class="text-lg font-semibold">{project.title}</h3>
                 <p class="text-muted-foreground mt-2 flex-1 text-sm">

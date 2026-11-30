@@ -1,4 +1,10 @@
+import type { ImageMetadata } from "astro";
+import paradiseImg from "@/assets/projects/roatan-paradise-adventures.png";
+import oceanCodeImg from "@/assets/projects/ocean-code.png";
+import familyToursImg from "@/assets/projects/roatan-family-tours.png";
+
 export type Project = {
+  image: ImageMetadata;
   title: string;
   description: string;
   url?: string;
@@ -8,6 +14,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "Roatán Paradise Adventures",
+    image: paradiseImg,
     description:
       "Sitio para tour operator con excursiones de snorkel, ATV, canopy y cabalgatas, con precios y reservación en línea.",
     url: "https://roatanparadiseadventures.com/",
@@ -15,6 +22,7 @@ export const projects: Project[] = [
   },
   {
     title: "Ocean Code",
+    image: oceanCodeImg,
     description:
       "Sitio para empresa de software en Roatán: sistemas a la medida, tiendas en línea y apps como Manage X y Platia, con cotización y llamada por WhatsApp.",
     url: "https://oceancoderoatan.com/",
@@ -22,6 +30,7 @@ export const projects: Project[] = [
   },
   {
     title: "Roatán Family Tours",
+    image: familyToursImg,
     url: "https://www.roatanfamilytours.com/",
     description:
       "Plataforma de experiencias familiares con un diseño que genera confianza y convierte visitantes en clientes.",
