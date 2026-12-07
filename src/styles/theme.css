@@ -7,28 +7,32 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
+  --color-paper: var(--paper);
+  --color-orange: var(--orange);
+  --color-blue: var(--blue);
+  --color-pink: var(--pink);
+  --font-app: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-/* Light theme values */
+/*
+ * Paleta de marca (igual que el home). El sitio es siempre oscuro, así que
+ * los valores son los mismos para ambos temas.
+ */
 :root,
-[data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #00875a;
-  --accent-foreground: #ffffff;
-  --muted: #e6e6e6;
-  --muted-foreground: #6b7280;
-  --border: #ece9e9;
-}
-
-/* Dark theme values */
+[data-theme="light"],
 [data-theme="dark"] {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --accent: #00ff9d;
-  --accent-foreground: #0a0a0a;
-  --muted: #262626;
-  --muted-foreground: #a3a3a3;
-  --border: #0b7a52;
+  --background: #0a0a0b;
+  --foreground: #f1ede3;
+  --accent: #d4ff3a;
+  --accent-foreground: #0a0a0b;
+  --muted: #1c1c1f;
+  --muted-foreground: #a8a49b;
+  --border: #2c2c30;
+  --paper: #f1ede3;
+  --orange: #ff5b1f;
+  --blue: #3a5bff;
+  --pink: #ff7ad9;
+  color-scheme: dark;
 }

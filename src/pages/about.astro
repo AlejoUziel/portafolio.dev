@@ -1,50 +1,52 @@
 ---
 import { getEntry, render } from "astro:content";
-import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
-import Main from "@/components/Main.astro";
-import Footer from "@/components/Footer.astro";
-import Pricing from "@/components/Pricing.astro";
-import ContactInfo from "@/components/ContactInfo.astro";
-import ContactCta from "@/components/ContactCta.astro";
-import config from "@/config";
+import LandingLayout from "@/layouts/LandingLayout.astro";
+import Nav from "@/components/landing/Nav.astro";
+import Pricing from "@/components/landing/Pricing.astro";
+import Contact from "@/components/landing/Contact.astro";
+import Footer from "@/components/landing/Footer.astro";
+import { landing } from "@/data/landing";
 
 const about = await getEntry("pages", "about");
 
 if (!about) {
   throw new Error(
-    "Missing content entry: `about.md` or `about.mdx` in `src/content/pages/`"
+    "Falta el contenido: `about.md` o `about.mdx` en `src/content/pages/`"
   );
 }
 
 const { Content } = await render(about);
 ---
 
-<Layout
-  title={`${about.data.title} | ${config.site.title}`}
+<LandingLayout
+  title={`${about.data.title} | ${landing.title}`}
   description={about.data.description}
   ogImage={about.data.ogImage}
   canonicalURL={about.data.canonicalURL}
 >
-  <Header />
+  <Nav />
+  <main id="main">
+    <header class="page-head" id="top">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-top mono">
+        <span>( SOBRE MÍ ) — {landing.fullName.toUpperCase()}</span>
+        <span>{landing.location.toUpperCase()}</span>
+      </div>
+      <h1 class="page-title">
+        Hola, soy<br /><em>Uziel</em><span class="star">✺</span>
+      </h1>
+      <p class="page-lead">
+        Desarrollador web y estudiante de Ingeniería en Computación. Ayudo a
+        negocios de Honduras a crecer en internet.
+      </p>
+    </header>
 
-  <Breadcrumb />
-
-  <Main pageTitle={about.data.title}>
-    <div class="app-prose max-w-app">
+    <article class="prose">
       <Content />
-    </div>
+    </article>
 
     <Pricing />
-
-    <ContactCta
-      title="Hablemos"
-      description="Tu negocio merece más. Cuéntame tu idea y te envío una propuesta sin compromiso."
-    />
-
-    <ContactInfo class="mb-8" />
-  </Main>
-
+    <Contact />
+  </main>
   <Footer />
-</Layout>
+</LandingLayout>

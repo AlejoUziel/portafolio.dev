@@ -40,8 +40,15 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [
-        remarkToc,
-        [remarkCollapse, { test: "Table of contents" }],
+        // "## Contenido" en un artículo genera el índice plegable
+        [remarkToc, { heading: "contenido|table[ -]of[ -]contents?" }],
+        [
+          remarkCollapse,
+          {
+            test: "Contenido|Table of contents",
+            summary: "Ver el índice del artículo",
+          },
+        ],
       ],
       rehypePlugins: [rehypeCallouts],
     }),

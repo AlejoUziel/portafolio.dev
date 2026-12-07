@@ -1,15 +1,11 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
-import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
-import Main from "@/components/Main.astro";
-import Card from "@/components/Card.astro";
-import Footer from "@/components/Footer.astro";
-import Pagination from "@/components/Pagination.astro";
+import LandingLayout from "@/layouts/LandingLayout.astro";
+import Nav from "@/components/landing/Nav.astro";
+import Footer from "@/components/landing/Footer.astro";
+import PostCard from "@/components/landing/PostCard.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
-import { useTranslations } from "@/i18n";
 import config from "@/config";
 
 export const getStaticPaths = (async ({ paginate }) => {
@@ -19,22 +15,66 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 const { page } = Astro.props;
 
-const locale = Astro.currentLocale ?? config.site.lang;
-const t = useTranslations(locale);
+const pageLabel = page.currentPage > 1 ? ` (página ${page.currentPage})` : "";
 ---
 
-<Layout title={`${t.pages.postsTitle} | ${config.site.title}`}>
-  <Header />
+<LandingLayout
+  title={`Blog${pageLabel} | Uziel, desarrollador web en Roatán`}
+  description="Artículos sobre sitios web, SEO y presencia digital para negocios en Roatán y Honduras. Consejos prácticos con ejemplos."
+>
+  <Nav />
+  <main id="main">
+    <header class="page-head" id="top">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-top mono">
+        <span>( BLOG ) — {page.total} ARTÍCULOS</span>
+        <span>ROATÁN / HN</span>
+      </div>
+      <h1 class="page-title">
+        Notas <em>para</em><br />tu negocio<span class="star">✺</span>
+      </h1>
+      <p class="page-lead">
+        Ideas prácticas sobre sitios web, SEO y presencia digital para negocios
+        en Roatán y Honduras. Sin tecnicismos de más.
+      </p>
+      <a href="/search/" class="btn btn-glass btn-sm magnetic page-search">
+        ⌕ Buscar artículos
+      </a>
+    </header>
 
-  <Breadcrumb />
+    <section class="section blog-list">
+      <div class="posts">
+        {
+          page.data.map((p, i) => (
+            <PostCard post={p} alt={i % 2 === 1} heading="h2" />
+          ))
+        }
+      </div>
 
-  <Main pageTitle={t.pages.postsTitle} pageDesc={t.pages.postsDesc}>
-    <ul>
-      {page.data.map(data => <Card {...data} />)}
-    </ul>
-  </Main>
-
-  <Pagination {page} />
-
-  <Footer noMarginTop={page.lastPage > 1} />
-</Layout>
+      {
+        page.lastPage > 1 && (
+          <nav class="pager mono" aria-label="Paginación">
+            {page.url.prev ? (
+              <a href={page.url.prev} class="btn btn-glass btn-sm magnetic">
+                ← Anteriores
+              </a>
+            ) : (
+              <span />
+            )}
+            <span>
+              {page.currentPage} / {page.lastPage}
+            </span>
+            {page.url.next ? (
+              <a href={page.url.next} class="btn btn-glass btn-sm magnetic">
+                Siguientes →
+              </a>
+            ) : (
+              <span />
+            )}
+          </nav>
+        )
+      }
+    </section>
+  </main>
+  <Footer />
+</LandingLayout>
