@@ -17,15 +17,25 @@ const { title, description, ...props } = data;
   <a
     href={getPostUrl(id, filePath, Astro.currentLocale)}
     class:list={[
-      "text-accent inline-block text-lg font-medium",
-      "decoration-dashed underline-offset-4 hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
+      "group bg-paper relative block rounded-sm border-[3px] border-black p-6 text-black sm:p-8",
+      "shadow-[8px_8px_0_var(--accent)] transition-[translate,box-shadow] duration-300",
+      "hover:-translate-1 hover:shadow-[14px_14px_0_var(--accent)]",
     ]}
   >
-    <Heading transition:name={toTransitionName(id)}>
+    <div class="font-mono text-xs tracking-widest uppercase">
+      <Datetime {...props} class="text-black/70!" />
+    </div>
+    <Heading
+      transition:name={toTransitionName(id)}
+      class="font-display my-3 pe-10 text-3xl sm:text-4xl"
+    >
       {title}
     </Heading>
+    <p class="max-w-prose opacity-80">{description}</p>
+    <span
+      aria-hidden="true"
+      class="absolute end-6 bottom-4 text-4xl font-bold transition-transform duration-300 group-hover:translate-x-2 group-hover:-rotate-45"
+      >→</span
+    >
   </a>
-  <Datetime {...props} />
-  <p>{description}</p>
 </li>

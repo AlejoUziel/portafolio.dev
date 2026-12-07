@@ -13,7 +13,7 @@ description: "SEO, velocidad, celular, contacto fácil y confianza: las 5 cosas 
 
 Tener un sitio web no es suficiente. Un buen sitio **trabaja por tu negocio**: te hace visible, atiende a tus visitantes y los convierte en clientes. Estas son las 5 cosas que tu sitio debería hacer, con un ejemplo concreto de cómo lograr cada una.
 
-## Table of contents
+## Contenido
 
 ## 1. Aparecer en Google (SEO)
 
@@ -161,4 +161,4 @@ Antes de pagar, un cliente quiere saber que tu negocio es real y serio, sobre to
 | 4   | Facilitar el contacto | Botón de WhatsApp o reserva en cada página         |
 | 5   | Generar confianza     | HTTPS, reseñas reales y datos de contacto visibles |
 
-Si tu sitio actual no cumple alguna de estas cinco cosas, está dejando clientes sobre la mesa. ¿Quieres que lo revisemos juntos? [Hablemos](/about/).
+Si tu sitio actual no cumple alguna de estas cinco cosas, está dejando clientes sobre la mesa. ¿Quieres que lo revisemos juntos? [Hablemos](/contacto/).

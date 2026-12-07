@@ -2,12 +2,9 @@ const THEME_KEY = "theme";
 const LIGHT = "light";
 const DARK = "dark";
 
+// El sitio es siempre oscuro (misma paleta que el home).
 function getPreferredTheme(): string {
-  const stored = localStorage.getItem(THEME_KEY);
-  if (stored) return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? DARK
-    : LIGHT;
+  return DARK;
 }
 
 // Reuse the value already set by the inline FOUC-prevention script if available.
@@ -59,11 +56,3 @@ document.addEventListener("astro:before-swap", event => {
       ?.setAttribute("content", color);
   }
 });
-
-// Sync with OS-level dark/light preference changes.
-window
-  .matchMedia("(prefers-color-scheme: dark)")
-  .addEventListener("change", ({ matches }) => {
-    themeValue = matches ? DARK : LIGHT;
-    persist();
-  });

@@ -1,25 +1,32 @@
 ---
 title: "Sobre mí"
-description: "Uziel Alejandro Garcia, desarrollador web en Roatán, Islas de la Bahía."
+description: "Uziel Garcia, desarrollador web en Roatán, Honduras y estudiante de Ingeniería en Computación. Sitios web, tiendas en línea, software a la medida y automatizaciones para negocios de cualquier sector."
 ---
 
-Soy **Uziel Alejandro Garcia**, desarrollador web desde **Roatán, Islas de la Bahía, Honduras**.
+Soy **Uziel Garcia**, desarrollador web y estudiante de **Ingeniería en Computación**, desde **Roatán, Islas de la Bahía, Honduras**.
 
-Desarrollo web moderno desde la isla. Aquí, donde el turismo mueve a millones de personas, tu negocio merece estar en el mapa digital. Con tecnología de punta y visión global, construyo el futuro de tu empresa desde el paraíso del Caribe hondureño.
+Ayudo a negocios de **cualquier sector** a crecer en internet: restaurantes, tiendas, clínicas, hoteles, inmobiliarias, tours, profesionales y emprendedores. Hoy tus clientes te buscan primero en Google; mi trabajo es que te encuentren, confíen en ti y te escriban.
 
 ## Lo que hago
 
-- **Presencia local, alcance global.** Entiendo el mercado de Roatán y las Islas de la Bahía. Diseño sitios que hablan a turistas, locales e inversores al mismo tiempo.
-- **Turismo que convierte.** Especializado en sitios para tour operators y negocios turísticos. Tus clientes reservan antes de llegar a la isla.
-- **Software a la medida.** Sistemas hechos para la forma en que trabaja tu negocio: reservaciones, inventario, clientes y lo que tu operación necesite.
+- **Sitios web que convierten.** Rápidos, hechos para el celular y optimizados para aparecer en Google, con botones claros para que tus clientes te contacten o compren.
+- **Tiendas en línea, reservaciones y citas.** Tu negocio vende, agenda y cotiza las 24 horas, los 365 días del año.
+- **Software a la medida.** Sistemas hechos para la forma en que trabaja tu negocio: inventario, clientes, reservaciones, reportes y lo que tu operación necesite.
 - **Automatizaciones.** Conecto tus herramientas para que las tareas repetitivas se hagan solas: confirmaciones, recordatorios, reportes y seguimiento de clientes.
+
+## Cómo trabajo
+
+1. **Hablamos** de tu negocio, tus clientes y lo que necesitas lograr.
+2. **Te envío una propuesta** clara, con precio y tiempos, en menos de 24 horas.
+3. **Diseño y desarrollo** tu sitio y te muestro avances para que opines.
+4. **Lo publicamos** y te enseño a usarlo. Pagas 50% al iniciar y 50% al entregar.
 
 > "El software de calidad no es un lujo: es la base sobre la que crece cualquier empresa."
 
 ## Proyectos
 
-- [**Roatán Paradise Adventures**](https://roatanparadiseadventures.com/) — Sitio web para tour operator en Roatán. Muestra excursiones de snorkel, ATV, canopy, cabalgatas y tours por la isla, con precios y reservación en línea.
-- [**Ocean Code**](https://oceancoderoatan.com/) — Sitio web para empresa de desarrollo de software en Roatán. Presenta sus servicios de sistemas a la medida, sitios web y tiendas en línea, junto a productos como Manage X y Platia, con formulario de cotización y contacto por WhatsApp.
-- [**Roatán Family Tours**](https://www.roatanfamilytours.com/) — Plataforma de experiencias familiares en Roatán. Diseño pensado para generar confianza y facilitar la conversión de visitantes a clientes.
+- [**Roatán Paradise Adventures**](https://roatanparadiseadventures.com/) — Sitio para un tour operator con excursiones, precios y reservación en línea.
+- [**Ocean Code**](https://oceancoderoatan.com/) — Sitio para una empresa de software: servicios, productos como Manage X y Platia, formulario de cotización y contacto por WhatsApp.
+- [**Roatán Family Tours**](https://www.roatanfamilytours.com/) — Plataforma de experiencias familiares con un diseño que genera confianza y convierte visitantes en clientes.
 
-¿Tienes un negocio en las Islas de la Bahía? Tu sitio web podría estar aquí. Hablemos y construyamos algo increíble juntos.
+¿Tienes un negocio? Tu sitio web podría ser el siguiente. Hablemos y construyamos algo increíble juntos.

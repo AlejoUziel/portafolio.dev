@@ -1,7 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import Socials from "./Socials.astro";
-import { useTranslations } from "@/i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { contact } from "@/data/landing";
+import config from "@/config";
 
 type Props = {
   noMarginTop?: boolean;
@@ -9,22 +10,163 @@ type Props = {
 
 const { noMarginTop = false, class: className, ...attrs } = Astro.props;
 
-const t = useTranslations(Astro.currentLocale);
-const currentYear = new Date().getFullYear();
+const locale = Astro.currentLocale ?? config.site.lang;
+const url = (path: string) => getRelativeLocaleUrl(locale, path);
+const year = new Date().getFullYear();
 ---
 
 <footer
-  class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
+  class:list={["site-footer", { "mt-auto": !noMarginTop }, className]}
   {...attrs}
 >
-  <div
-    class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"
-  >
-    <Socials />
-    <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <span>{t.footer.copyright} &#169; {currentYear}</span>
-      <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
-      <span>{t.footer.allRightsReserved}</span>
+  <div class="top">
+    <div>
+      <span class="kicker">¿TIENES UN PROYECTO?</span>
+      <a href={url("contacto")} class="cta"
+        >Hablemos <span class="arr">↗</span></a
+      >
     </div>
+    <nav class="cols" aria-label="Pie de página">
+      <div>
+        <b>Sitio</b>
+        <a href={`${url("")}#servicios`}>Servicios</a>
+        <a href={`${url("")}#proyectos`}>Proyectos</a>
+        <a href={`${url("")}#precios`}>Precios</a>
+        <a href={url("posts")}>Blog</a>
+        <a href={url("about")}>Sobre mí</a>
+      </div>
+      <div>
+        <b>Redes</b>
+        <a href={contact.github} target="_blank" rel="noopener">GitHub</a>
+        <a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={contact.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+        <a href={`mailto:${contact.email}`}>Correo</a>
+      </div>
+      <div>
+        <b>Base</b>
+        <span>Roatán</span>
+        <span>Islas de la Bahía</span>
+        <span>Honduras</span>
+      </div>
+    </nav>
+  </div>
+
+  <svg
+    class="mega"
+    viewBox="0 0 1000 205"
+    role="img"
+    aria-label="uziel.dev"
+    preserveAspectRatio="xMidYMax meet"
+  >
+    <text
+      x="500"
+      y="200"
+      text-anchor="middle"
+      textLength="1000"
+      lengthAdjust="spacingAndGlyphs">UZIEL<tspan class="dot">.</tspan>DEV</text
+    >
+  </svg>
+
+  <div class="bottom">
+    <span>Uziel — Desarrollador web © {year}</span>
+    <span>Hecho a mano en el Caribe ✺</span>
+    <a href="#main-content">Volver arriba ↑</a>
   </div>
 </footer>
+
+<style>
+  .site-footer {
+    background: var(--paper);
+    color: #0a0a0b;
+    padding: 64px clamp(16px, 4vw, 56px) 24px;
+    border-radius: 40px 40px 0 0;
+    margin-top: 96px;
+    overflow: hidden;
+  }
+  .site-footer.mt-auto {
+    margin-top: auto;
+  }
+  .top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .kicker,
+  .cols,
+  .bottom {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .kicker {
+    opacity: 0.6;
+  }
+  .cta {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: clamp(48px, 7vw, 104px);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .arr {
+    display: inline-block;
+    color: var(--orange);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .cta:hover .arr {
+    transform: rotate(45deg) scale(1.1);
+  }
+  .cols {
+    display: flex;
+    gap: 48px;
+  }
+  .cols div {
+    display: grid;
+    gap: 2px;
+    align-content: start;
+  }
+  .cols b {
+    opacity: 0.5;
+    font-weight: 400;
+  }
+  .cols a,
+  .cols span {
+    padding: 6px 0;
+  }
+  .cols a:hover,
+  .bottom a:hover {
+    color: var(--orange);
+  }
+  .mega {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 64px;
+    font-family: var(--font-display);
+    font-size: 260px;
+    fill: #0a0a0b;
+    user-select: none;
+  }
+  .mega .dot {
+    fill: var(--orange);
+  }
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-top: 2px solid #0a0a0b;
+    padding-top: 16px;
+  }
+  @media (max-width: 680px) {
+    .cols {
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+  }
+</style>

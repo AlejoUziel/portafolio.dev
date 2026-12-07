@@ -38,20 +38,64 @@
   scroll-margin-block: 1rem;
 }
 
-/* Faint code-symbol pattern behind the page */
+/* Fondo de marca: brillo de colores (como el hero del home) + cuadrícula */
 body {
   isolation: isolate;
 }
 body::before {
   content: "";
   position: fixed;
+  inset: -20vh -10vw auto;
+  height: 90vh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 30%, #3a5bff 0, transparent 38%),
+    radial-gradient(circle at 82% 18%, #d4ff3a 0, transparent 26%),
+    radial-gradient(circle at 60% 70%, #ff5b1f 0, transparent 30%),
+    radial-gradient(circle at 8% 80%, #ff7ad9 0, transparent 26%);
+  filter: blur(80px) saturate(140%);
+  opacity: 0.28;
+}
+body::after {
+  content: "";
+  position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: var(--foreground);
-  opacity: 0.045;
-  mask: url("/code-pattern.svg") repeat;
-  -webkit-mask: url("/code-pattern.svg") repeat;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(#000, transparent 70%);
+  -webkit-mask-image: linear-gradient(#000, transparent 70%);
+}
+
+/* Títulos con la tipografía del home */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+}
+.text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--foreground);
+}
+
+/* Espacio antes del footer */
+#main-content {
+  margin-bottom: 96px;
+}
+
+/* Migas de pan en estilo mono */
+nav[aria-label="breadcrumb"] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 /* GSAP: ocultar antes de animar (la clase la pone Layout.astro) */
@@ -197,4 +241,23 @@ body::before {
 
 @utility btn-secondary {
   @apply border-accent text-accent hover:bg-accent/10 inline-flex items-center justify-center gap-2 rounded-full border-2 px-5 py-2.5 font-semibold transition hover:-translate-y-0.5;
+}
+
+/* Títulos dentro de artículos y páginas en Markdown */
+.app-prose h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size: 2.25em;
+  line-height: 1;
+  margin-top: 1.6em;
+}
+.app-prose blockquote {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 1.6em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  opacity: 1;
 }

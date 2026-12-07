@@ -1,0 +1,31 @@
+---
+// Tarjeta de artículo con el estilo del home. Se usa en el home y en /posts/.
+import type { CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { formatPostDate } from "@/utils/formatPostDate";
+
+type Props = {
+  post: CollectionEntry<"posts">;
+  /** Alterna el color de la sombra (lima / rosa). */
+  alt?: boolean;
+  heading?: "h2" | "h3";
+};
+
+const { post, alt = false, heading: Heading = "h3" } = Astro.props;
+const { title, description, pubDatetime } = post.data;
+---
+
+<a
+  class={alt ? "post brut brut-acid reveal" : "post brut reveal"}
+  href={getPostUrl(post.id, post.filePath)}
+  data-cursor="Leer"
+>
+  <span class="mono">
+    <time datetime={pubDatetime.toISOString()}>
+      {formatPostDate(pubDatetime)}
+    </time>
+  </span>
+  <Heading>{title}</Heading>
+  <p>{description}</p>
+  <span class="post-arr" aria-hidden="true">→</span>
+</a>
