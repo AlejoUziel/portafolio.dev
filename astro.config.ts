@@ -70,6 +70,31 @@ export default defineConfig({
       styles: ["normal", "italic"],
       formats: ["woff", "ttf"],
     },
+    // Fuentes del home (rediseño)
+    {
+      name: "Anton",
+      cssVariable: "--font-anton",
+      provider: fontProviders.google(),
+      fallbacks: ["Impact", "sans-serif"],
+      weights: [400],
+      styles: ["normal"],
+    },
+    {
+      name: "Space Grotesk",
+      cssVariable: "--font-space-grotesk",
+      provider: fontProviders.google(),
+      fallbacks: ["system-ui", "sans-serif"],
+      weights: [400, 500, 700],
+      styles: ["normal"],
+    },
+    {
+      name: "JetBrains Mono",
+      cssVariable: "--font-jetbrains-mono",
+      provider: fontProviders.google(),
+      fallbacks: ["monospace"],
+      weights: [400, 700],
+      styles: ["normal"],
+    },
   ],
   env: {
     schema: {

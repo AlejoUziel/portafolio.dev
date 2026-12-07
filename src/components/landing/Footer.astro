@@ -1,0 +1,57 @@
+---
+import { contact } from "@/data/landing";
+
+const letters = ["U", "Z", "I", "E", "L", ".", "D", "E", "V"];
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <span class="mono tag">¿TIENES UN PROYECTO?</span>
+      <a href="#contacto" class="footer-cta"
+        >Hablemos <span class="arr">↗</span></a
+      >
+    </div>
+    <nav class="footer-cols mono" aria-label="Pie de página">
+      <div>
+        <b>Sitio</b>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#precios">Precios</a>
+        <a href="/posts/">Blog</a>
+        <a href="/about/">Sobre mí</a>
+      </div>
+      <div>
+        <b>Redes</b>
+        <a href={contact.github} target="_blank" rel="noopener">GitHub</a>
+        <a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={contact.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+        <a href={`mailto:${contact.email}`}>Correo</a>
+      </div>
+      <div>
+        <b>Base</b>
+        <span>Roatán</span>
+        <span>Islas de la Bahía</span>
+        <span>Honduras</span>
+        <span><span data-clock>--:--</span> RTB</span>
+      </div>
+    </nav>
+  </div>
+
+  <div class="mega" id="mega" role="img" aria-label="uziel.dev">
+    {
+      letters.map(l => (
+        <span class={l === "." ? "dot" : undefined} aria-hidden="true">
+          {l}
+        </span>
+      ))
+    }
+  </div>
+
+  <div class="footer-bottom mono">
+    <span>Uziel — Desarrollador web © {year}</span>
+    <span>Hecho a mano en el Caribe ✺</span>
+    <a href="#top" class="magnetic">Volver arriba ↑</a>
+  </div>
+</footer>

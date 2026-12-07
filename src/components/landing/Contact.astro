@@ -1,0 +1,108 @@
+---
+import { contact } from "@/data/landing";
+import { plans } from "@/data/pricing";
+
+// Igual que /contacto/: FormSubmit entrega el mensaje a tu correo sin backend.
+const formAction = `https://formsubmit.co/${contact.email}`;
+const thanksUrl = new URL("?enviado=1#contacto", Astro.site).href;
+---
+
+<section class="section contact" id="contacto">
+  <div class="contact-left">
+    <span class="mono tag">( 05 ) — CONTACTO</span>
+    <h2 class="contact-title reveal">
+      ¿LISTO PARA<br />EL SIGUIENTE<br /><span class="hl">NIVEL?</span>
+    </h2>
+    <p>
+      Cuéntame tu idea y te envío una propuesta sin compromiso. <b
+        >Respondo en menos de 24 horas.</b
+      >
+    </p>
+    <ul class="contact-links mono">
+      <li><a href={`mailto:${contact.email}`}>✉ {contact.email}</a></li>
+      <li><a href={contact.phoneHref}>☏ {contact.phone}</a></li>
+      <li>
+        <a href={contact.whatsapp} target="_blank" rel="noopener">◉ WhatsApp</a>
+      </li>
+    </ul>
+  </div>
+
+  <form
+    class="form glass"
+    id="form"
+    action={formAction}
+    method="POST"
+    data-whatsapp={contact.whatsapp}
+  >
+    <input
+      type="hidden"
+      name="_subject"
+      value="Nuevo mensaje desde uziel.dev"
+    />
+    <input type="hidden" name="_next" value={thanksUrl} />
+    <input type="hidden" name="_template" value="table" />
+    <input
+      type="text"
+      name="_honey"
+      class="honey"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+    />
+
+    <p class="form-ok" id="form-ok" role="status" hidden>
+      ¡Gracias! Tu mensaje fue enviado. Te contactaré muy pronto.
+    </p>
+
+    <label
+      ><span class="mono">Nombre *</span><input
+        name="nombre"
+        required
+        autocomplete="name"
+      /></label
+    >
+    <label
+      ><span class="mono">Correo *</span><input
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+      /></label
+    >
+    <label
+      ><span class="mono">Negocio</span><input
+        name="negocio"
+        placeholder="Ej. Restaurante, tienda, clínica…"
+      /></label
+    >
+    <label
+      ><span class="mono">Plan de interés</span>
+      <select name="plan" id="plan">
+        <option>No estoy seguro</option>
+        {
+          plans.map(p => (
+            <option data-plan={p.id}>
+              {p.name} — {p.price}
+            </option>
+          ))
+        }
+        <option>Software a la medida / Automatización</option>
+      </select>
+    </label>
+    <label class="full-row"
+      ><span class="mono">Mensaje *</span><textarea
+        name="mensaje"
+        rows="4"
+        required
+        placeholder="Cuéntame sobre tu negocio y lo que necesitas…"></textarea>
+    </label>
+    <div class="form-actions full-row">
+      <button type="submit" class="btn btn-acid magnetic"
+        >Enviar mensaje ↗</button
+      >
+      <button type="button" class="btn btn-glass magnetic" id="send-wa"
+        >Enviar por WhatsApp</button
+      >
+    </div>
+  </form>
+</section>

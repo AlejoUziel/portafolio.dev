@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import { projects } from "@/data/projects";
+import { projectColors } from "@/data/landing";
+
+const num = (i: number) => String(i + 1).padStart(2, "0");
+---
+
+<section class="section" id="proyectos">
+  <div class="sec-head">
+    <span class="mono tag">( 02 ) — PROYECTOS</span>
+    <h2 class="sec-title reveal">Trabajo <em>en vivo</em>.</h2>
+  </div>
+
+  <ul class="projects">
+    {
+      projects.map((p, i) => (
+        <li
+          class="proj reveal"
+          style={`--c:${projectColors[i % projectColors.length]}`}
+        >
+          <a
+            href={p.url ?? "#contacto"}
+            target={p.url ? "_blank" : undefined}
+            rel={p.url ? "noopener" : undefined}
+            data-cursor="Visitar ↗"
+          >
+            <span class="proj-n mono">/{num(i)}</span>
+            <span class="proj-img">
+              <Image
+                src={p.image}
+                alt={`Captura del sitio ${p.title}`}
+                widths={[320, 640]}
+                sizes="(max-width: 1000px) 80vw, 260px"
+                loading="lazy"
+              />
+            </span>
+            <span class="proj-name">{p.title}</span>
+            <span class="proj-desc">{p.description}</span>
+            <span class="proj-tags">
+              {p.tags.map(t => (
+                <i>{t}</i>
+              ))}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+    <li class="proj proj-next reveal">
+      <a href="#contacto" data-cursor="Hablemos">
+        <span class="proj-n mono">/{num(projects.length)}</span>
+        <span class="proj-name">¿Tu negocio?</span>
+        <span class="proj-desc"
+          >Tu sitio web podría estar aquí. Construyamos algo increíble juntos.</span
+        >
+        <span class="proj-tags"><i>Próximamente</i></span>
+      </a>
+    </li>
+  </ul>
+</section>

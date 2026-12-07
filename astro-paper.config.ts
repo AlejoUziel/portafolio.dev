@@ -5,7 +5,7 @@ export default defineAstroPaperConfig({
     url: "https://uziel.dev/",
     title: "UZIEL.DEV",
     description:
-      "Uziel Garcia, desarrollador web en Roatán, Islas de la Bahía, Honduras. Diseño de sitios web, software a la medida y automatizaciones para negocios turísticos.",
+      "Uziel Garcia, desarrollador web en Roatán, Honduras. Sitios web, tiendas en línea, software a la medida y automatizaciones para negocios de cualquier sector.",
     author: "Uziel Garcia",
     profile: "https://uziel.dev",
     ogImage: "default-og.jpg",

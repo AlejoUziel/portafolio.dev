@@ -1,0 +1,113 @@
+---
+import { landing as site, contact, heroWords } from "@/data/landing";
+
+const stickers = [
+  {
+    cls: "s1",
+    depth: 30,
+    svg: '<path d="M3 12c3-4 6-4 9 0s6 4 9 0"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0"/><path d="M3 7c3-4 6-4 9 0s6 4 9 0"/>',
+  },
+  {
+    cls: "s2",
+    depth: -40,
+    svg: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+  },
+  {
+    cls: "s3",
+    depth: 55,
+    svg: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  },
+  { cls: "s4", depth: -25, svg: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>' },
+];
+---
+
+<section class="hero" id="top">
+  <canvas id="aurora" aria-hidden="true"></canvas>
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <div class="hero-top mono reveal">
+    <span>[ UZIEL — DESARROLLADOR WEB EN ROATÁN, HONDURAS ]</span>
+    <span>{site.coords}</span>
+    <span>{site.location.toUpperCase()}</span>
+  </div>
+
+  <h1 class="hero-title">
+    <span class="line reveal">SITIOS WEB</span>
+    <span class="line reveal"
+      >QUE <span class="swap" aria-live="polite"
+        ><span class="swap-word" data-words={JSON.stringify(heroWords)}
+          >{heroWords[0]}</span
+        ></span
+      ></span
+    >
+    <span class="line line-outline reveal"
+      >PARA TU NEGOCIO<span class="star spin" aria-hidden="true">✺</span></span
+    >
+  </h1>
+
+  <div class="hero-bottom">
+    <div class="glass card-intro reveal">
+      <p>
+        Hola, soy <b>{site.name}</b>, desarrollador web y estudiante de
+        Ingeniería en Computación. Creo sitios web, tiendas en línea, software a
+        la medida y automatizaciones para <mark
+          >negocios de cualquier sector</mark
+        >: restaurantes, tiendas, clínicas, hoteles, inmobiliarias,
+        profesionales y emprendedores. Todo pensado para que <mark
+          >te encuentren en Google</mark
+        > y te elijan a ti.
+      </p>
+      <div class="cta-row">
+        <a href="#contacto" class="btn btn-acid magnetic" data-cursor="¡Va!"
+          >Cotiza tu sitio web <span class="arr">↗</span></a
+        >
+        <a
+          href={contact.whatsapp}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-glass magnetic"
+        >
+          <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"
+            ><path
+              d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"
+              fill="currentColor"></path></svg
+          >
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <a href="#proyectos" class="badge" aria-label="Ver proyectos">
+      <svg
+        viewBox="0 0 200 200"
+        class="badge-ring spin-slow"
+        aria-hidden="true"
+      >
+        <defs
+          ><path
+            id="circ"
+            d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"
+          ></path></defs
+        >
+        <text
+          ><textPath href="#circ"
+            >DISPONIBLE PARA PROYECTOS ✦ 2027 ✦ ROATÁN ✦ HN ✦</textPath
+          ></text
+        >
+      </svg>
+      <span class="badge-core">↓</span>
+    </a>
+  </div>
+
+  <div class="stickers" aria-hidden="true">
+    {
+      stickers.map(s => (
+        <span class={`sticker ${s.cls} glass`} data-depth={s.depth}>
+          <svg viewBox="0 0 24 24" set:html={s.svg} />
+        </span>
+      ))
+    }
+    <span class="sticker s5 sticker-pill" data-depth="20">SEO ✓</span>
+    <span class="sticker s6 sticker-pill pink" data-depth="-50">24/7</span>
+  </div>
+</section>

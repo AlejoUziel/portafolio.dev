@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getPostUrl } from "@/utils/getPostPaths";
+
+// Los artículos más recientes del blog, automáticamente.
+const posts = getSortedPosts(await getCollection("posts")).slice(0, 2);
+
+const fmt = new Intl.DateTimeFormat("es-HN", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+  timeZone: "America/Tegucigalpa",
+});
+---
+
+{
+  posts.length > 0 && (
+    <section class="section" id="blog">
+      <div class="sec-head">
+        <span class="mono tag">( 04 ) — DESTACADOS</span>
+        <h2 class="sec-title reveal">
+          Del <em>blog</em>.
+        </h2>
+      </div>
+      <div class="posts">
+        {posts.map((p, i) => (
+          <a
+            class={i % 2 ? "post brut brut-acid reveal" : "post brut reveal"}
+            href={getPostUrl(p.id, p.filePath)}
+          >
+            <span class="mono">
+              <time datetime={p.data.pubDatetime.toISOString()}>
+                {fmt.format(p.data.pubDatetime).replace(/\./g, "")}
+              </time>
+            </span>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+            <span class="post-arr" aria-hidden="true">
+              →
+            </span>
+          </a>
+        ))}
+      </div>
+      <a href="/posts/" class="btn btn-glass magnetic all-posts">
+        Ver todos los artículos ↗
+      </a>
+    </section>
+  )
+}

@@ -1,0 +1,48 @@
+---
+import { plans } from "@/data/pricing";
+---
+
+<section class="section pricing-sec" id="precios">
+  <div class="sec-head">
+    <span class="mono tag">( 03 ) — INVERSIÓN</span>
+    <h2 class="sec-title reveal">
+      No es un gasto,<br /><em>es una inversión</em>.
+    </h2>
+    <p class="mono hint">✋ Arrastra las tarjetas</p>
+  </div>
+
+  <div class="pricing">
+    {
+      plans.map(p => (
+        <article
+          class={p.featured ? "price price-pro drag" : "price glass drag"}
+        >
+          {p.featured && <span class="ribbon mono">★ {p.tagline} ★</span>}
+          <header>
+            <span class="mono">{p.featured ? "El favorito" : p.tagline}</span>
+            <h3>{p.name}</h3>
+          </header>
+          <p class="amount">
+            <small>L</small>
+            {p.price.replace(/^L\s*/, "")}
+          </p>
+          <ul>
+            {p.features.map(f => (
+              <li>{f}</li>
+            ))}
+          </ul>
+          <a
+            href={`?plan=${p.id}#contacto`}
+            data-plan={p.id}
+            class={p.featured ? "btn btn-ink full" : "btn btn-glass full"}
+          >
+            Elegir {p.name}
+          </a>
+        </article>
+      ))
+    }
+  </div>
+  <p class="mono foot-note">
+    Precios negociables · Acepto pagos en USD · 50% al iniciar y 50% al entregar
+  </p>
+</section>

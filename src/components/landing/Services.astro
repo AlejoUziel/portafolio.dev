@@ -1,0 +1,27 @@
+---
+import { services } from "@/data/landing";
+---
+
+<section class="section" id="servicios">
+  <div class="sec-head">
+    <span class="mono tag">( 01 ) — LO QUE HAGO</span>
+    <h2 class="sec-title reveal">
+      Tecnología de punta,<br /><em>visión global</em>.
+    </h2>
+  </div>
+
+  <div class="services">
+    {
+      services.map((s, i) => (
+        <article class="svc glass reveal tilt">
+          <span class="svc-num">{String(i + 1).padStart(2, "0")}</span>
+          <div class={`svc-ic float d${i}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={s.icon} />
+          </div>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

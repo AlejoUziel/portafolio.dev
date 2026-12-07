@@ -1,0 +1,208 @@
+---
+// Layout del home rediseñado. Independiente del Layout del tema
+// (no usa Tailwind ni ClientRouter) para que sus estilos no choquen.
+import { Font } from "astro:assets";
+import config from "@/config";
+import { landing, contact, services } from "@/data/landing";
+import { plans } from "@/data/pricing";
+import { projects } from "@/data/projects";
+import "@/styles/landing.css";
+
+type Props = {
+  title?: string;
+  description?: string;
+};
+
+const { title = landing.title, description = landing.description } =
+  Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const home = new URL("/", Astro.site).href;
+const ogImage = new URL(landing.ogImage, Astro.site).href;
+
+// Datos estructurados (schema.org) para Google
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${home}#negocio`,
+      name: "uziel.dev",
+      description,
+      url: home,
+      image: ogImage,
+      logo: new URL("favicon.svg", Astro.site).href,
+      email: contact.email,
+      telephone: "+50488935250",
+      priceRange: "L 16,000 – L 30,000",
+      currenciesAccepted: "HNL, USD",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Roatán",
+        addressRegion: "Islas de la Bahía",
+        addressCountry: "HN",
+      },
+      geo: { "@type": "GeoCoordinates", latitude: 16.32, longitude: -86.53 },
+      areaServed: [
+        { "@type": "Place", name: "Roatán" },
+        { "@type": "AdministrativeArea", name: "Islas de la Bahía" },
+        { "@type": "Country", name: "Honduras" },
+      ],
+      founder: { "@id": `${home}#uziel` },
+      sameAs: [contact.github, contact.linkedin],
+      knowsLanguage: ["es", "en"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Servicios de desarrollo web",
+        itemListElement: [
+          ...services.map(s => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: s.title,
+              description: s.text,
+            },
+          })),
+          ...plans.map(p => ({
+            "@type": "Offer",
+            name: `Sitio web ${p.name}`,
+            price: p.price.replace(/[^\d]/g, ""),
+            priceCurrency: "HNL",
+            description: p.features.join(", "),
+          })),
+        ],
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": `${home}#uziel`,
+      name: landing.fullName,
+      alternateName: landing.name,
+      jobTitle: "Desarrollador web",
+      url: home,
+      email: contact.email,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Roatán",
+        addressCountry: "HN",
+      },
+      sameAs: [contact.github, contact.linkedin],
+      knowsAbout: [
+        "Desarrollo web",
+        "Ingeniería en Computación",
+        "SEO",
+        "Software a la medida",
+        "Automatizaciones",
+        "Tiendas en línea",
+        "Sitios web para negocios",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${home}#sitio`,
+      url: home,
+      name: "uziel.dev",
+      inLanguage: "es",
+      publisher: { "@id": `${home}#negocio` },
+    },
+    {
+      "@type": "ItemList",
+      name: "Proyectos",
+      itemListElement: projects.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: p.title,
+        url: p.url,
+      })),
+    },
+  ],
+});
+---
+
+<!doctype html>
+<html lang="es" class="landing">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content={landing.fullName} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={config.site.title}
+      href={new URL("rss.xml", Astro.site)}
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0a0a0b" />
+
+    <Font cssVariable="--font-anton" preload />
+    <Font cssVariable="--font-space-grotesk" />
+    <Font cssVariable="--font-jetbrains-mono" />
+
+    <!-- Geo local -->
+    <meta name="geo.region" content="HN-IB" />
+    <meta name="geo.placename" content="Roatán" />
+    <meta name="geo.position" content="16.32;-86.53" />
+    <meta name="ICBM" content="16.32, -86.53" />
+
+    <!-- Open Graph / redes sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_HN" />
+    <meta property="og:site_name" content="uziel.dev" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="uziel.dev — Desarrollador web en Roatán, Honduras"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {
+      config.site.googleVerification && (
+        <meta
+          name="google-site-verification"
+          content={config.site.googleVerification}
+        />
+      )
+    }
+
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+
+    <div class="cursor" aria-hidden="true">
+      <span class="cursor-label"></span>
+    </div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <svg class="grain" aria-hidden="true">
+      <filter id="n">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency=".8"
+          numOctaves="3"
+          stitchTiles="stitch"></feTurbulence>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#n)"></rect>
+    </svg>
+
+    <slot />
+
+    <script>
+      import "@/scripts/landing.js";
+    </script>
+  </body>
+</html>
