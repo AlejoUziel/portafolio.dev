@@ -70,8 +70,8 @@ body::before {
 /* GSAP controla `transform`; la transición CSS solo aplica a lo demás */
 [data-tilt],
 [data-magnetic] {
-  transition-property: color, background-color, border-color, opacity,
-    box-shadow, translate;
+  transition-property:
+    color, background-color, border-color, opacity, box-shadow, translate;
 }
 
 /* Brillo ambiental detrás del hero */
@@ -174,7 +174,8 @@ body::before {
 .js-drag [data-drag].is-dragging {
   cursor: grabbing;
   z-index: 10;
-  box-shadow: 0 24px 48px -12px color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 24px 48px -12px
+    color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

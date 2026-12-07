@@ -49,10 +49,20 @@ const inputClass =
       method="POST"
       class="grid gap-4 sm:grid-cols-2"
     >
-      <input type="hidden" name="_subject" value="Nuevo mensaje desde uziel.dev" />
+      <input
+        type="hidden"
+        name="_subject"
+        value="Nuevo mensaje desde uziel.dev"
+      />
       <input type="hidden" name="_next" value={thanksUrl} />
       <input type="hidden" name="_template" value="table" />
-      <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+      <input
+        type="text"
+        name="_honey"
+        class="hidden"
+        tabindex="-1"
+        autocomplete="off"
+      />
 
       <label class="flex flex-col gap-1">
         <span class="font-medium">Nombre *</span>
@@ -70,7 +80,11 @@ const inputClass =
       </label>
       <label class="flex flex-col gap-1">
         <span class="font-medium">Negocio</span>
-        <input name="negocio" class={inputClass} placeholder="Ej. Tour operator" />
+        <input
+          name="negocio"
+          class={inputClass}
+          placeholder="Ej. Tour operator"
+        />
       </label>
       <label class="flex flex-col gap-1">
         <span class="font-medium">Plan de interés</span>
@@ -93,7 +107,8 @@ const inputClass =
           rows="5"
           required
           class={inputClass}
-          placeholder="Cuéntame sobre tu negocio y lo que necesitas..."></textarea>
+          placeholder="Cuéntame sobre tu negocio y lo que necesitas..."
+        ></textarea>
       </label>
 
       <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
@@ -122,7 +137,8 @@ const inputClass =
 <script>
   function initContactForm() {
     const form = document.querySelector<HTMLFormElement>("#contact-form");
-    const waButton = document.querySelector<HTMLButtonElement>("#send-whatsapp");
+    const waButton =
+      document.querySelector<HTMLButtonElement>("#send-whatsapp");
     if (!form || !waButton) return;
 
     const params = new URLSearchParams(location.search);

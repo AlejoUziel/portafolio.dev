@@ -14,5 +14,5 @@ for (const [path, mod] of Object.entries(modules)) {
 
 /** Returns UI strings for the given locale, falling back to English. */
 export function useTranslations(locale: string = "en"): UIStrings {
-  return translations[locale] ?? (translations["es"] ?? translations["en"]);
+  return translations[locale] ?? translations["es"] ?? translations["en"];
 }

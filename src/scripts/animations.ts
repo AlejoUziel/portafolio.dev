@@ -90,7 +90,11 @@ function initIntro(): number {
       duration: 0.4,
       ease: "power2.in",
     })
-    .to(intro, { yPercent: -100, duration: 0.8, ease: "power4.inOut" }, "-=0.1");
+    .to(
+      intro,
+      { yPercent: -100, duration: 0.8, ease: "power4.inOut" },
+      "-=0.1"
+    );
 
   // El hero entra mientras la cortina sube.
   return tl.duration() - 0.5;
@@ -215,7 +219,12 @@ function initRotatingWords(startDelay = 0) {
       repeat: -1,
       repeatDelay: 2,
     });
-    tl.to(el, { yPercent: -100, autoAlpha: 0, duration: 0.35, ease: "power2.in" })
+    tl.to(el, {
+      yPercent: -100,
+      autoAlpha: 0,
+      duration: 0.35,
+      ease: "power2.in",
+    })
       .call(() => {
         i = (i + 1) % words.length;
         el.textContent = words[i];
@@ -248,7 +257,8 @@ function initInkText() {
       onEnter: () =>
         gsap.to(el, {
           "--ink": "100%",
-          delay: Math.max(0, (revealNotBefore - performance.now()) / 1000) + 0.3,
+          delay:
+            Math.max(0, (revealNotBefore - performance.now()) / 1000) + 0.3,
           duration: 0.9,
           ease: "power2.inOut",
         }),
@@ -445,8 +455,8 @@ document.addEventListener("astro:before-swap", event => {
   // El ClientRouter reemplaza los atributos de <html>; mantenemos la clase
   // para que la nueva página también oculte sus elementos antes de animarlos.
   if (!window.matchMedia(REDUCED).matches) {
-    (event as unknown as { newDocument: Document }).newDocument.documentElement.classList.add(
-      ANIM_CLASS
-    );
+    (
+      event as unknown as { newDocument: Document }
+    ).newDocument.documentElement.classList.add(ANIM_CLASS);
   }
 });

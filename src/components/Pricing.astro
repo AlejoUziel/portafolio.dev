@@ -58,7 +58,10 @@ const contactPath = getRelativeLocaleUrl(locale, "contacto");
           </ul>
           <a
             href={`${contactPath}?plan=${plan.id}`}
-            class:list={["mt-6", plan.featured ? "btn-primary" : "btn-secondary"]}
+            class:list={[
+              "mt-6",
+              plan.featured ? "btn-primary" : "btn-secondary",
+            ]}
           >
             Elegir {plan.name}
           </a>
@@ -68,7 +71,6 @@ const contactPath = getRelativeLocaleUrl(locale, "contacto");
   </ul>
 
   <p class="text-muted-foreground mt-6 text-center text-sm">
-    Precios negociables · Acepto pagos en USD · 50% al iniciar y 50% al
-    entregar
+    Precios negociables · Acepto pagos en USD · 50% al iniciar y 50% al entregar
   </p>
 </section>
