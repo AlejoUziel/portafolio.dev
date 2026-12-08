@@ -505,47 +505,51 @@ mark {
 .sticker-pill.pink {
   background: var(--pink);
 }
+/* Posiciones ligadas al título (que mide en vw): cada sticker va en el hueco
+   a la derecha de una línea, nunca encima del texto. --t0 = inicio del título,
+   cada línea mide ~11.35vw. */
+.stickers {
+  --t0: calc(160px + 4vh);
+}
 .s1 {
-  top: 17%;
-  right: 8%;
+  left: 88%;
+  top: calc(var(--t0) + 0.5vw);
   --r: -8deg;
 }
-.s2 {
-  top: 44%;
-  right: 28%;
-  --r: 10deg;
-}
 .s3 {
-  top: 24%;
-  right: 40%;
+  left: 75%;
+  top: calc(var(--t0) + 4vw);
   --r: 4deg;
 }
-.s4 {
-  bottom: 30%;
-  right: 5%;
-  --r: -12deg;
-}
 .s5 {
-  top: 14%;
-  right: 24%;
+  left: 62%;
+  top: calc(var(--t0) + 0.5vw);
   --r: -6deg;
 }
 .s6 {
-  bottom: 40%;
-  right: 16%;
+  left: 64%;
+  top: calc(var(--t0) + 7.5vw);
   --r: 8deg;
 }
-.sticker > * {
-  animation: bob 5s ease-in-out infinite;
+.s7 {
+  left: 88%;
+  top: calc(var(--t0) + 13vw);
+  --r: -10deg;
 }
-.s2 > * {
-  animation-delay: -1s;
+.sticker-code {
+  width: auto;
+  padding: 0 18px;
+  color: var(--acid);
+  font: 700 30px var(--mono);
 }
 .s3 > * {
   animation-delay: -2s;
 }
-.s4 > * {
-  animation-delay: -3s;
+.s7 > * {
+  animation-delay: -4s;
+}
+.sticker > * {
+  animation: bob 5s ease-in-out infinite;
 }
 .sticker {
   rotate: var(--r);
@@ -1776,9 +1780,22 @@ textarea:focus {
   .sticker {
     scale: 0.7;
   }
-  .s2,
-  .s3 {
+  .s1,
+  .s3,
+  .s7 {
     display: none;
+  }
+  /* en celular el encabezado de arriba ocupa más líneas */
+  .stickers {
+    --t0: calc(240px + 4vh);
+  }
+  .s5 {
+    left: 72%;
+    top: calc(var(--t0) - 18px);
+  }
+  .s6 {
+    left: 62%;
+    top: calc(var(--t0) + 96px);
   }
   .badge {
     width: 130px;
