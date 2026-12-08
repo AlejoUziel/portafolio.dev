@@ -9,12 +9,8 @@ export type ProjectType = {
   audience: string;
   price?: number;
   priceLabel?: string;
-  /** Etiqueta pequeña arriba del precio. Por defecto "desde" o "precio". */
-  priceNote?: string;
   featured?: boolean;
   features: string[];
-  /** Proyecto real que sirve de ejemplo. */
-  example?: { name: string; url: string };
   /** Enlace a un artículo relacionado. */
   more?: { label: string; href: string };
   cta: string;
@@ -32,7 +28,6 @@ export const projectTypes: ProjectType[] = [
       "Google Maps y SEO para aparecer en Google",
       "Rápido, seguro y con tu propio dominio",
     ],
-    example: { name: "Ocean Code", url: "https://oceancoderoatan.com/" },
     cta: "Cotizar mi sitio",
   },
   {
@@ -47,10 +42,6 @@ export const projectTypes: ProjectType[] = [
       "SEO avanzado y analítica",
       "Capacitación y 12 meses de soporte",
     ],
-    example: {
-      name: "Roatán Paradise Adventures",
-      url: "https://roatanparadiseadventures.com/",
-    },
     cta: "Cotizar mi proyecto",
   },
   {
@@ -82,8 +73,7 @@ export const projectTypes: ProjectType[] = [
     id: "revision",
     name: "Revisión y rediseño",
     audience: "Ya tienes sitio, pero no te trae clientes",
-    priceNote: "revisión",
-    priceLabel: "Sin compromiso",
+    priceLabel: "Revisión sin compromiso",
     features: [
       "Reviso velocidad, seguridad y SEO",
       "Te digo qué arreglar primero, en palabras claras",
