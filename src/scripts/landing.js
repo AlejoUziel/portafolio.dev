@@ -228,8 +228,10 @@ $$(".drag").forEach(card => {
 const form = $("#form");
 if (form) {
   const plan = $("#plan", form);
+  // ids de los planes anteriores (enlaces viejos a ?plan=)
+  const legacy = { starter: "sitio", pro: "sitio", business: "reservas" };
   const pickPlan = id => {
-    const o = $(`option[data-plan="${id}"]`, plan);
+    const o = $(`option[data-plan="${legacy[id] || id}"]`, plan);
     if (o) o.selected = true;
   };
   $$("[data-plan]:not(option)").forEach(a =>
@@ -252,7 +254,7 @@ if (form) {
     const lines = [
       `Hola Uziel, soy ${d.get("nombre") || "..."}.`,
       d.get("negocio") ? `Negocio: ${d.get("negocio")}` : "",
-      `Plan: ${d.get("plan")}`,
+      `Me interesa: ${d.get("proyecto")}`,
       d.get("mensaje") ? `\n${d.get("mensaje")}` : "",
     ].filter(Boolean);
     window.open(

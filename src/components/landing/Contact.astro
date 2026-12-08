@@ -1,6 +1,6 @@
 ---
 import { contact } from "@/data/landing";
-import { plans } from "@/data/pricing";
+import { projectTypes } from "@/data/pricing";
 
 // Web3Forms entrega el mensaje a tu correo sin backend. Con JS se envía sin
 // salir de la página; sin JS, Web3Forms redirige de vuelta con ?enviado=1.
@@ -39,11 +39,7 @@ const thanksUrl = new URL(
     data-whatsapp={contact.whatsapp}
   >
     <input type="hidden" name="access_key" value={contact.formKey} />
-    <input
-      type="hidden"
-      name="subject"
-      value="Nuevo mensaje desde uziel.dev"
-    />
+    <input type="hidden" name="subject" value="Nuevo mensaje desde uziel.dev" />
     <input type="hidden" name="from_name" value="uziel.dev" />
     <input type="hidden" name="redirect" value={thanksUrl} />
     <input
@@ -84,17 +80,10 @@ const thanksUrl = new URL(
       /></label
     >
     <label
-      ><span class="mono">Plan de interés</span>
-      <select name="plan" id="plan">
+      ><span class="mono">¿Qué necesitas?</span>
+      <select name="proyecto" id="plan">
         <option>No estoy seguro</option>
-        {
-          plans.map(p => (
-            <option data-plan={p.id}>
-              {p.name} — {p.price}
-            </option>
-          ))
-        }
-        <option>Software a la medida / Automatización</option>
+        {projectTypes.map(p => <option data-plan={p.id}>{p.name}</option>)}
       </select>
     </label>
     <label class="full-row"

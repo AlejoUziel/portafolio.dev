@@ -1,42 +1,78 @@
----
-import { plans } from "@/data/pricing";
+﻿---
+import { contact } from "@/data/landing";
+import { projectTypes, formatPrice } from "@/data/pricing";
+
+const waLink = (name: string) =>
+  `${contact.whatsapp}?text=${encodeURIComponent(
+    `Hola Uziel, me interesa: ${name}. `
+  )}`;
 ---
 
 <section class="section pricing-sec" id="precios">
   <div class="sec-head">
     <span class="mono tag">( 03 ) — INVERSIÓN</span>
     <h2 class="sec-title reveal">
-      No es un gasto,<br /><em>es una inversión</em>.
+      ¿Qué necesita<br /><em>tu negocio</em>?
     </h2>
   </div>
 
   <div class="pricing">
     {
-      plans.map(p => (
+      projectTypes.map(p => (
         <article
           class={p.featured ? "price price-pro drag" : "price glass drag"}
         >
-          {p.featured && <span class="ribbon mono">★ {p.tagline} ★</span>}
+          {p.featured && <span class="ribbon mono">★ El más pedido ★</span>}
           <header>
-            <span class="mono">{p.featured ? "El favorito" : p.tagline}</span>
+            <span class="mono">{p.audience}</span>
             <h3>{p.name}</h3>
           </header>
-          <p class="amount">
-            <small>L</small>
-            {p.price.replace(/^L\s*/, "")}
-          </p>
+          {p.price ? (
+            <p class="amount">
+              <small>{p.priceNote ?? "desde"}</small>
+              {formatPrice(p.price)}
+            </p>
+          ) : (
+            <p class="amount amount-text">
+              <small>{p.priceNote ?? "precio"}</small>
+              {p.priceLabel}
+            </p>
+          )}
           <ul>
             {p.features.map(f => (
               <li>{f}</li>
             ))}
           </ul>
-          <a
-            href={`?plan=${p.id}#contacto`}
-            data-plan={p.id}
-            class={p.featured ? "btn btn-ink full" : "btn btn-glass full"}
-          >
-            Elegir {p.name}
-          </a>
+          {p.example && (
+            <p class="mono price-extra">
+              Ejemplo:{" "}
+              <a href={p.example.url} target="_blank" rel="noopener">
+                {p.example.name} ↗
+              </a>
+            </p>
+          )}
+          {p.more && (
+            <p class="mono price-extra">
+              <a href={p.more.href}>{p.more.label} →</a>
+            </p>
+          )}
+          <div class="price-actions">
+            <a
+              href={`?plan=${p.id}#contacto`}
+              data-plan={p.id}
+              class={p.featured ? "btn btn-ink full" : "btn btn-glass full"}
+            >
+              {p.cta}
+            </a>
+            <a
+              href={waLink(p.name)}
+              target="_blank"
+              rel="noopener"
+              class="mono price-wa"
+            >
+              o escríbeme por WhatsApp ↗
+            </a>
+          </div>
         </article>
       ))
     }
