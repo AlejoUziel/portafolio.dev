@@ -19,6 +19,9 @@ export const contact = {
   whatsapp: "https://wa.me/50488935250",
   github: "https://github.com/AlejoUziel",
   linkedin: "https://www.linkedin.com/in/uziel-garcia-322832252/",
+  // Clave de Web3Forms (https://web3forms.com): se pide gratis con tu correo
+  // y es pública, se puede dejar aquí. Sin clave, el botón abre WhatsApp.
+  formKey: "cbfc272a-0653-4ed2-98ca-0dfa2d75420a",
 };
 
 export const heroWords = ["CONVIERTEN", "RESERVAN", "VENDEN", "ENAMORAN"];

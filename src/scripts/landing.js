@@ -242,10 +242,12 @@ if (form) {
   // ?plan=pro preselecciona (compatible con los enlaces viejos a /contacto/?plan=)
   const params = new URLSearchParams(location.search);
   if (params.get("plan")) pickPlan(params.get("plan"));
-  // FormSubmit regresa con ?enviado=1 después de enviar
-  if (params.has("enviado")) $("#form-ok", form).hidden = false;
+  const ok = $("#form-ok", form);
+  const err = $("#form-err", form);
+  // Sin JS, Web3Forms regresa con ?enviado=1 después de enviar
+  if (params.has("enviado")) ok.hidden = false;
 
-  $("#send-wa", form)?.addEventListener("click", () => {
+  const sendWhatsApp = () => {
     const d = new FormData(form);
     const lines = [
       `Hola Uziel, soy ${d.get("nombre") || "..."}.`,
@@ -258,6 +260,34 @@ if (form) {
       "_blank",
       "noopener"
     );
+  };
+  $("#send-wa", form)?.addEventListener("click", sendWhatsApp);
+
+  // Envío por correo sin salir de la página
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!form.access_key.value) return sendWhatsApp(); // aún sin clave
+    const btn = $('button[type="submit"]', form);
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Enviando…";
+    ok.hidden = err.hidden = true;
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message);
+      form.reset();
+      ok.hidden = false;
+    } catch {
+      err.hidden = false;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
   });
 }
 /* ---------- footer gigante: ajustar al ancho + ola ---------- */

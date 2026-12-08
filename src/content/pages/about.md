@@ -1,9 +1,9 @@
 ---
 title: "Sobre mí"
-description: "Uziel Garcia, desarrollador web en Roatán, Honduras y estudiante de Ingeniería en Computación. Sitios web, tiendas en línea, software a la medida y automatizaciones para negocios de cualquier sector."
+description: "Uziel Garcia, desarrollador web en Roatán, Honduras. Sitios web, tiendas en línea, software a la medida y automatizaciones para negocios de cualquier sector."
 ---
 
-Soy **Uziel Garcia**, desarrollador web y estudiante de **Ingeniería en Computación**, desde **Roatán, Islas de la Bahía, Honduras**.
+Soy **Uziel Garcia**, desarrollador web desde **Roatán, Islas de la Bahía, Honduras**.
 
 Ayudo a negocios de **cualquier sector** a crecer en internet: restaurantes, tiendas, clínicas, hoteles, inmobiliarias, tours, profesionales y emprendedores. Hoy tus clientes te buscan primero en Google; mi trabajo es que te encuentren, confíen en ti y te escriban.
 
@@ -21,7 +21,7 @@ Ayudo a negocios de **cualquier sector** a crecer en internet: restaurantes, tie
 3. **Diseño y desarrollo** tu sitio y te muestro avances para que opines.
 4. **Lo publicamos** y te enseño a usarlo. Pagas 50% al iniciar y 50% al entregar.
 
-> "El software de calidad no es un lujo: es la base sobre la que crece cualquier empresa."
+> "Cada detalle se piensa con cuidado, porque una buena base es lo que permite crecer."
 
 ## Proyectos
 
