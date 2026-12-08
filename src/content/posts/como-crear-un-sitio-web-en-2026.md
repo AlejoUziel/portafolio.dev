@@ -127,6 +127,6 @@ Publicar es el inicio, no el final. Después del lanzamiento:
 
 ## ¿Cuánto tiempo y cuánto cuesta?
 
-Depende del tamaño del proyecto. Un sitio de pocas páginas puede estar listo en un par de semanas; una tienda en línea o un sistema de reservaciones lleva más. En mis [planes](/#precios) verás precios desde **L 16,000**, y siempre trabajo con **50% al iniciar y 50% al entregar**.
+Depende del tamaño del proyecto. Un sitio de pocas páginas puede estar listo en un par de semanas; una tienda en línea o un sistema de reservaciones lleva más. En mis [tipos de proyecto](/#precios) verás precios desde **L 16,000**, y siempre trabajo con **50% al iniciar y 50% al entregar**.
 
 Si quieres que siga estos pasos con tu negocio, [cuéntame tu idea](/contacto/) y en menos de 24 horas te envío una propuesta sin compromiso.

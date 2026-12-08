@@ -4,7 +4,7 @@
 import { Font } from "astro:assets";
 import config from "@/config";
 import { landing, contact, services } from "@/data/landing";
-import { plans } from "@/data/pricing";
+import { projectTypes } from "@/data/pricing";
 import { projects } from "@/data/projects";
 import "@/styles/landing.css";
 
@@ -76,12 +76,17 @@ const jsonLd = JSON.stringify({
               description: s.text,
             },
           })),
-          ...plans.map(p => ({
+          ...projectTypes.map(p => ({
             "@type": "Offer",
-            name: `Sitio web ${p.name}`,
-            price: p.price.replace(/[^\d]/g, ""),
-            priceCurrency: "HNL",
+            name: p.name,
             description: p.features.join(", "),
+            ...(p.price && {
+              priceSpecification: {
+                "@type": "PriceSpecification",
+                minPrice: p.price,
+                priceCurrency: "HNL",
+              },
+            }),
           })),
         ],
       },

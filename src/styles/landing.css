@@ -933,9 +933,16 @@ mark {
 }
 .pricing {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 28px 20px;
   align-items: stretch;
+}
+.pricing > .price {
+  grid-column: span 2;
+}
+/* segunda fila: 2 tarjetas más anchas */
+.pricing > .price:nth-child(n + 4) {
+  grid-column: span 3;
 }
 .price {
   border-radius: 28px;
@@ -958,7 +965,7 @@ mark {
 .price h3 {
   font-family: var(--display);
   font-weight: 400;
-  font-size: 54px;
+  font-size: clamp(32px, 3vw, 44px);
   line-height: 1;
   margin: 6px 0 0;
   text-transform: uppercase;
@@ -970,9 +977,38 @@ mark {
   line-height: 1;
 }
 .amount small {
-  font-size: 0.45em;
-  margin-right: 6px;
-  vertical-align: top;
+  display: block;
+  font: 500 12px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+.amount-text {
+  font-size: clamp(28px, 2.6vw, 36px);
+  text-transform: uppercase;
+  color: var(--acid);
+}
+.price-extra {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.price-extra a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.price-actions {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+.price-wa {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.price-wa:hover {
+  opacity: 1;
 }
 .price ul {
   list-style: none;
@@ -1733,6 +1769,10 @@ textarea:focus {
   }
   .pricing {
     grid-template-columns: 1fr;
+  }
+  .pricing > .price,
+  .pricing > .price:nth-child(n + 4) {
+    grid-column: auto;
   }
   .price-pro {
     transform: none;
