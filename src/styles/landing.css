@@ -774,9 +774,6 @@ mark {
   grid-row: span 2;
   border-radius: 24px;
 }
-.bx-big .mono {
-  color: var(--ink);
-}
 .quote {
   font-family: var(--display);
   font-size: clamp(36px, 4.6vw, 72px);
@@ -1160,6 +1157,9 @@ textarea:focus {
   color: var(--acid);
   font-family: var(--mono);
   font-size: 13px;
+}
+.form-err {
+  color: var(--pink);
 }
 .form-ok[hidden] {
   display: none;

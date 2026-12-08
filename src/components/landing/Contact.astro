@@ -2,9 +2,13 @@
 import { contact } from "@/data/landing";
 import { plans } from "@/data/pricing";
 
-// Igual que /contacto/: FormSubmit entrega el mensaje a tu correo sin backend.
-const formAction = `https://formsubmit.co/${contact.email}`;
-const thanksUrl = new URL("?enviado=1#contacto", Astro.site).href;
+// Web3Forms entrega el mensaje a tu correo sin backend. Con JS se envía sin
+// salir de la página; sin JS, Web3Forms redirige de vuelta con ?enviado=1.
+const formAction = "https://api.web3forms.com/submit";
+const thanksUrl = new URL(
+  `${Astro.url.pathname}?enviado=1#contacto`,
+  Astro.site
+).href;
 ---
 
 <section class="section contact" id="contacto">
@@ -34,16 +38,17 @@ const thanksUrl = new URL("?enviado=1#contacto", Astro.site).href;
     method="POST"
     data-whatsapp={contact.whatsapp}
   >
+    <input type="hidden" name="access_key" value={contact.formKey} />
     <input
       type="hidden"
-      name="_subject"
+      name="subject"
       value="Nuevo mensaje desde uziel.dev"
     />
-    <input type="hidden" name="_next" value={thanksUrl} />
-    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="from_name" value="uziel.dev" />
+    <input type="hidden" name="redirect" value={thanksUrl} />
     <input
-      type="text"
-      name="_honey"
+      type="checkbox"
+      name="botcheck"
       class="honey"
       tabindex="-1"
       autocomplete="off"
@@ -52,6 +57,9 @@ const thanksUrl = new URL("?enviado=1#contacto", Astro.site).href;
 
     <p class="form-ok" id="form-ok" role="status" hidden>
       ¡Gracias! Tu mensaje fue enviado. Te contactaré muy pronto.
+    </p>
+    <p class="form-ok form-err" id="form-err" role="alert" hidden>
+      No se pudo enviar el mensaje. Escríbeme por WhatsApp o a {contact.email}.
     </p>
 
     <label
