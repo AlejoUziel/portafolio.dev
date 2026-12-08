@@ -535,6 +535,20 @@ mark {
   right: 16%;
   --r: 8deg;
 }
+.s7 {
+  top: 33%;
+  right: 15%;
+  --r: -10deg;
+}
+.sticker-code {
+  width: auto;
+  padding: 0 18px;
+  color: var(--acid);
+  font: 700 30px var(--mono);
+}
+.s7 > * {
+  animation-delay: -4s;
+}
 .sticker > * {
   animation: bob 5s ease-in-out infinite;
 }
@@ -1777,7 +1791,8 @@ textarea:focus {
     scale: 0.7;
   }
   .s2,
-  .s3 {
+  .s3,
+  .s7 {
     display: none;
   }
   .badge {
