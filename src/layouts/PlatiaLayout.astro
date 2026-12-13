@@ -33,6 +33,19 @@ const ogImage = new URL("platia/og-platia.png", Astro.site).href;
     <link rel="apple-touch-icon" href="/platia/apple-touch-icon.png" />
     <meta name="theme-color" content="#002B7D" />
 
+    <!-- Oculta lo que entra animado hasta que GSAP lo muestre (sin parpadeo).
+         Si el script no carga en 3 s, se muestra todo igual. -->
+    <script is:inline>
+      (function () {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var root = document.documentElement;
+        root.classList.add("js-anim");
+        setTimeout(function () {
+          if (!window.__platiaReady) root.classList.remove("js-anim");
+        }, 3000);
+      })();
+    </script>
+
     <Font cssVariable="--font-bricolage" preload />
     <Font cssVariable="--font-figtree" preload />
 
@@ -74,6 +87,7 @@ const ogImage = new URL("platia/og-platia.png", Astro.site).href;
     <slot />
     <script>
       import "@/scripts/platia.js";
+      import "@/scripts/platia-anim";
     </script>
   </body>
 </html>

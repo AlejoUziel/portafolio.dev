@@ -181,6 +181,17 @@
   background: var(--navy);
   color: #fff;
   border-bottom: 1px solid rgb(255 255 255 / 8%);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.nav.is-scrolled {
+  box-shadow: 0 10px 30px -12px rgb(0 18 60 / 45%);
+}
+
+.nav.is-hidden {
+  transform: translateY(-100%);
 }
 
 .nav-in {
@@ -213,6 +224,7 @@
 
 /* ---------- portada ---------- */
 .hero {
+  position: relative;
   padding-bottom: 2.5rem;
   background: var(--navy);
   color: #fff;
@@ -362,6 +374,10 @@
   background: var(--bg-alt);
 }
 
+.how {
+  overflow-x: clip;
+}
+
 .sec-head {
   max-width: 40rem;
   margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
@@ -407,8 +423,20 @@
 }
 
 .pains li {
+  position: relative;
   padding: 1.4rem 0 1.6rem;
-  border-top: 1px solid var(--line);
+}
+
+.pains li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--navy) 0 2.5rem, var(--line) 0);
+  transform: scaleX(var(--line-s, 1));
+  transform-origin: left;
 }
 
 .pains h3 {
@@ -435,17 +463,30 @@
 
 .guide strong {
   color: var(--navy);
+  background: linear-gradient(var(--cyan), var(--cyan)) 0 90% / var(--hl, 100%)
+    0.3em no-repeat;
 }
 
 /* cómo funciona */
 .flow {
+  position: sticky;
+  top: calc(var(--nav-h, 68px) + 12px);
+  z-index: 20;
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem 0;
-  margin: 0 0 1rem;
-  padding: 0;
+  width: fit-content;
+  margin: 0 auto 1rem;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 10px 30px -18px rgb(14 26 51 / 35%);
   list-style: none;
+  transition: top 0.35s ease;
+}
+
+.nav-hidden .flow {
+  --nav-h: 0px;
 }
 
 .flow li {
@@ -458,7 +499,13 @@
   width: clamp(1.25rem, 4vw, 3rem);
   height: 2px;
   margin-inline: 0.4rem;
-  background: #b9c5da;
+  background: linear-gradient(90deg, var(--navy) 50%, #c9d2e3 0) 100% 0 / 200%
+    100%;
+  transition: background-position 0.5s ease;
+}
+
+.flow li.reached::before {
+  background-position: 0 0;
 }
 
 .flow a {
@@ -466,16 +513,25 @@
   align-items: center;
   min-height: 44px;
   padding: 0 1.1rem;
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: 99px;
-  background: #fff;
   color: var(--navy);
   font-weight: 600;
   text-decoration: none;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    transform 0.3s;
 }
 
 .flow a:hover {
   border-color: var(--navy);
+}
+
+.flow a.on {
+  background: var(--navy);
+  color: #fff;
+  transform: scale(1.05);
 }
 
 .step {
@@ -540,6 +596,8 @@
 }
 
 .b-card {
+  position: relative;
+  overflow: hidden;
   padding: clamp(1.5rem, 3vw, 2rem);
   border-radius: 20px;
   background: var(--bg-alt);
@@ -551,6 +609,7 @@
 }
 
 .b-offline {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -622,6 +681,8 @@
 
 .net-kids {
   position: relative;
+  width: 100%;
+  max-width: 24rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.7rem;
@@ -680,6 +741,7 @@
   background: var(--navy);
   color: #fff;
   font: 700 1.1rem var(--font-head);
+  transform: scale(var(--pop, 1));
 }
 
 .plan-list li:not(:last-child)::after {
@@ -689,7 +751,11 @@
   left: 3.4rem;
   right: -1.2rem;
   height: 2px;
-  background: #c4cee0;
+  background: linear-gradient(
+    var(--fill-dir, 90deg),
+    var(--navy) calc(var(--fill, 1) * 100%),
+    #c4cee0 0
+  );
 }
 
 .plan-list p {
@@ -754,6 +820,8 @@
 
 /* contacto */
 .demo {
+  position: relative;
+  overflow: hidden;
   background: var(--navy);
   color: #fff;
 }
@@ -1678,6 +1746,8 @@
     right: auto;
     width: 2px;
     height: auto;
+
+    --fill-dir: 180deg;
   }
 }
 
@@ -1702,14 +1772,20 @@
     flex-direction: column;
   }
 
+  .flow {
+    max-width: 100%;
+    padding: 0.25rem;
+  }
+
   .flow li + li::before {
-    width: 0.6rem;
-    margin-inline: 0.2rem;
+    width: 0.4rem;
+    margin-inline: 0.1rem;
   }
 
   .flow a {
-    padding: 0 0.75rem;
-    font-size: 0.92rem;
+    min-height: 40px;
+    padding: 0 0.7rem;
+    font-size: 0.88rem;
   }
 
   .pains {
@@ -1775,5 +1851,377 @@
 
   .platia * {
     transition: none !important;
+  }
+}
+
+/* =====================================================================
+   Animaciones (GSAP en src/scripts/platia-anim.ts)
+   ===================================================================== */
+
+/* Lo que entra animado espera oculto a que GSAP lo muestre. */
+.js-anim
+  :is(
+    .hero h1,
+    .hero .lead,
+    .hero .cta-row .btn,
+    .hero .reassure,
+    .hero .device,
+    .float-ticket,
+    .facts li,
+    .sec-head h2,
+    .demo-copy h2,
+    .step-copy h3
+  ) {
+  visibility: hidden;
+}
+
+/* barra de progreso de lectura */
+.progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* fondo de puntos con luz que sigue al cursor */
+.hero > .wrap,
+.demo > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgb(255 255 255 / 16%) 1.2px,
+    transparent 0
+  );
+  background-size: 26px 26px;
+  -webkit-mask: radial-gradient(
+    420px circle at var(--mx, 75%) var(--my, 40%),
+    #000 0,
+    rgb(0 0 0 / 25%) 45%,
+    transparent 75%
+  );
+  mask: radial-gradient(
+    420px circle at var(--mx, 75%) var(--my, 40%),
+    #000 0,
+    rgb(0 0 0 / 25%) 45%,
+    transparent 75%
+  );
+}
+
+.dots::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    300px circle at var(--mx, 75%) var(--my, 40%),
+    rgb(41 221 227 / 14%),
+    transparent 70%
+  );
+}
+
+.hero-shot {
+  perspective: 1400px;
+}
+
+/* toque del dedo en "Enviar a cocina" */
+.mo-send {
+  position: relative;
+  overflow: hidden;
+}
+
+.tap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3em;
+  height: 3em;
+  margin: -1.5em 0 0 -1.5em;
+  border-radius: 50%;
+  background: var(--cyan);
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* brillo que cruza el botón "Agregar al pedido" */
+.md-add {
+  position: relative;
+  overflow: hidden;
+}
+
+.md-add::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(255 255 255 / 35%) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+}
+
+.md-add.shine::after {
+  animation: shine 2.8s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0%,
+  55% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.md-extra,
+.mock .chip,
+.check {
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+
+/* comanda atrasada: halo rojo que respira */
+.mk-ticket.glow {
+  animation: late-glow 2.2s ease-in-out infinite;
+}
+
+@keyframes late-glow {
+  50% {
+    box-shadow:
+      0 0 0 1px var(--red),
+      0 0 24px 2px rgb(229 55 42 / 45%);
+  }
+}
+
+/* tarjetas de beneficios: luz que sigue al cursor */
+.b-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(0 43 125 / 8%),
+    transparent 60%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.b-offline::after {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(41 221 227 / 18%),
+    transparent 60%
+  );
+}
+
+.b-card:hover::after {
+  opacity: 1;
+}
+
+/* diagrama sin internet: estado y paquetes de datos */
+.net-status {
+  position: relative;
+  align-self: center;
+  margin-bottom: -1rem;
+  padding: 0.35rem 0.75rem 0.35rem 1.6rem;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.net-status::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.7rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  border-radius: 50%;
+  background: var(--cyan);
+  transition: background-color 0.3s;
+}
+
+.b-offline:has(.net.offline) .net-status::before {
+  background: #ffb020;
+}
+
+.net-node,
+.net-link {
+  transition:
+    opacity 0.4s,
+    border-color 0.4s;
+}
+
+.net.offline .net-cloud {
+  opacity: 0.35;
+}
+
+.net.offline .net-link {
+  border-color: rgb(255 255 255 / 15%);
+}
+
+.net-link {
+  position: relative;
+}
+
+.pkt {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  opacity: 0;
+}
+
+.pkt-1 {
+  left: 16.6%;
+}
+
+.pkt-2 {
+  left: 50%;
+}
+
+.pkt-3 {
+  left: 83.3%;
+}
+
+.pkt-cloud {
+  left: -1px;
+}
+
+.net.live .pkt-1,
+.net.live .pkt-3 {
+  animation: pkt-side 1.8s ease-in infinite;
+}
+
+.net.live .pkt-3 {
+  animation-delay: 0.9s;
+}
+
+.net.live .pkt-2 {
+  animation: pkt-mid 1.8s ease-in 0.45s infinite;
+}
+
+.net.live:not(.offline) .pkt-cloud {
+  animation: pkt-cloud 1.6s ease-in-out infinite;
+}
+
+@keyframes pkt-side {
+  0% {
+    top: 18px;
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    top: -2px;
+    opacity: 0;
+  }
+}
+
+@keyframes pkt-mid {
+  0% {
+    top: 18px;
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    top: -18px;
+    opacity: 0;
+  }
+}
+
+@keyframes pkt-cloud {
+  0% {
+    top: 100%;
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    top: -6px;
+    opacity: 0;
+  }
+}
+
+/* preguntas: apertura suave (navegadores que lo soportan) */
+.faq-list {
+  interpolate-size: allow-keywords;
+}
+
+.faq details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+
+.faq details[open]::details-content {
+  block-size: auto;
+}
+
+.faq summary {
+  transition: color 0.2s;
+}
+
+.faq summary:hover {
+  color: var(--navy);
+}
+
+/* footer: logo gigante */
+.foot {
+  overflow: hidden;
+}
+
+.foot-giant {
+  display: flex;
+  justify-content: center;
+  padding: clamp(3rem, 8vw, 6rem) clamp(20px, 4vw, 40px) 0;
+}
+
+.foot-giant .logo {
+  width: min(1100px, 100%);
+  background: linear-gradient(180deg, var(--navy), #0a4bc4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-add.shine::after,
+  .mk-ticket.glow,
+  .net.live .pkt {
+    animation: none;
   }
 }
