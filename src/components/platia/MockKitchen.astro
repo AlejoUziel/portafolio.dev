@@ -1,0 +1,103 @@
+---
+// Pantalla de cocina (modo oscuro): comandas en orden de llegada.
+// La comanda atrasada se distingue de las demás (efecto Von Restorff).
+type Ticket = {
+  table: string;
+  waiter: string;
+  min: number;
+  late?: boolean;
+  items: { qty: number; name: string; obs?: string; done?: boolean }[];
+};
+const tickets: Ticket[] = [
+  {
+    table: "Mesa 7",
+    waiter: "Luis",
+    min: 24,
+    late: true,
+    items: [
+      { qty: 2, name: "Pescado frito", obs: "Uno sin tajadas" },
+      { qty: 1, name: "Sopa de caracol", done: true },
+    ],
+  },
+  {
+    table: "Mesa 2",
+    waiter: "Ana",
+    min: 11,
+    items: [
+      { qty: 1, name: "Plato típico" },
+      { qty: 2, name: "Baleada especial", obs: "Sin mantequilla" },
+    ],
+  },
+  {
+    table: "Mesa 4",
+    waiter: "Ana",
+    min: 1,
+    items: [
+      {
+        qty: 2,
+        name: "Pollo con tajadas",
+        obs: "Uno sin cebolla · Extra queso",
+      },
+      { qty: 1, name: "Sopa de caracol", obs: "Sin picante" },
+    ],
+  },
+];
+const next = [
+  { qty: 2, name: "Pollo con tajadas" },
+  { qty: 2, name: "Pescado frito" },
+  { qty: 2, name: "Baleada especial" },
+  { qty: 1, name: "Plato típico" },
+  { qty: 1, name: "Sopa de caracol" },
+];
+---
+
+<div
+  class="mock mock-kitchen"
+  role="img"
+  aria-label="Pantalla de cocina en modo oscuro: comandas por mesa con sus observaciones; la comanda de la mesa 7 está atrasada y resaltada en rojo."
+>
+  <div class="mk-bar">
+    <b>Cocina</b>
+    <span>3 comandas · 8 platos pendientes</span>
+  </div>
+  <div class="mk-body">
+    <div class="mk-tickets">
+      {
+        tickets.map(t => (
+          <div class:list={["mk-ticket", { late: t.late }]}>
+            <div class="mk-t-head">
+              <b>{t.table}</b>
+              <span>{t.late ? `Atrasada · ${t.min} min` : `${t.min} min`}</span>
+            </div>
+            <ul>
+              {t.items.map(i => (
+                <li class:list={{ done: i.done }}>
+                  <span class="qty">{i.qty}</span>
+                  <div>
+                    <b>{i.name}</b>
+                    {i.obs && <span class="obs">{i.obs}</span>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div class="mk-t-foot">
+              <span>{t.waiter}</span>
+              <span class="mk-ready">Listo</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <aside class="mk-next">
+      <span class="mk-next-title">Próximos platos</span>
+      {
+        next.map(n => (
+          <div>
+            <b>{n.qty}</b>
+            {n.name}
+          </div>
+        ))
+      }
+    </aside>
+  </div>
+</div>

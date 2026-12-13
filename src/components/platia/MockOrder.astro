@@ -1,0 +1,79 @@
+---
+// Pantalla de la tablet del mesero: menú a la izquierda, pedido a la derecha.
+const categories = ["Platos fuertes", "Mariscos", "Desayunos", "Bebidas"];
+const dishes = [
+  { name: "Pollo con tajadas", price: 180, count: 2 },
+  { name: "Plato típico", price: 220 },
+  { name: "Pescado frito", price: 320 },
+  { name: "Baleada especial", price: 65 },
+  { name: "Carne asada", price: 260 },
+  { name: "Pinchos mixtos", price: 290 },
+];
+---
+
+<div
+  class="mock mock-order"
+  role="img"
+  aria-label="Pantalla de pedido en la tablet del mesero: menú por categorías y el pedido de la mesa 4 con observaciones."
+>
+  <div class="mo-menu">
+    <div class="mo-search">Buscar platillo</div>
+    <div class="mo-cats">
+      {
+        categories.map((c, i) => (
+          <span class:list={["chip", { on: i === 0 }]}>{c}</span>
+        ))
+      }
+    </div>
+    <div class="mo-grid">
+      {
+        dishes.map(d => (
+          <div class:list={["mo-dish", { picked: d.count }]}>
+            <span class="mo-dish-name">{d.name}</span>
+            <span class="mo-dish-price">L {d.price}</span>
+            {d.count && <span class="mo-badge">{d.count}</span>}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="mo-ticket">
+    <div class="mo-head">
+      <div>
+        <b>Mesa 4</b>
+        <span class="muted">3 personas · Ana</span>
+      </div>
+      <span class="pill pill-navy">Abierta</span>
+    </div>
+    <ul class="mo-lines">
+      <li>
+        <span class="qty">2</span>
+        <div>
+          <b>Pollo con tajadas</b>
+          <span class="extra">+ Extra queso</span>
+          <span class="obs">Uno sin cebolla</span>
+        </div>
+        <span class="amt">L 385</span>
+      </li>
+      <li>
+        <span class="qty">1</span>
+        <div>
+          <b>Sopa de caracol</b>
+          <span class="obs">Sin picante</span>
+        </div>
+        <span class="amt">L 260</span>
+      </li>
+      <li>
+        <span class="qty">3</span>
+        <div><b>Horchata</b></div>
+        <span class="amt">L 135</span>
+      </li>
+    </ul>
+    <div class="mo-total">
+      <span>Total</span>
+      <b>L 780.00</b>
+    </div>
+    <div class="mo-send">Enviar a cocina</div>
+  </div>
+</div>

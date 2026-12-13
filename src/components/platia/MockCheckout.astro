@@ -1,0 +1,53 @@
+---
+// Caja: cobro de la mesa y factura impresa con los datos del SAR.
+// Los datos fiscales son de ejemplo (no corresponden a ningún negocio real).
+---
+
+<div
+  class="mock mock-checkout"
+  role="img"
+  aria-label="Pantalla de caja cobrando la mesa 4 en efectivo, junto a una factura de ejemplo con CAI, rango autorizado, fecha límite de emisión e ISV."
+>
+  <div class="mc-pay">
+    <div class="mc-head">
+      <b>Cobrar Mesa 4</b>
+      <span class="muted">3 platillos · Ana</span>
+    </div>
+    <div class="mc-amount">
+      <span class="muted">Total a pagar</span>
+      <b>L 780.00</b>
+    </div>
+    <div class="mc-methods">
+      <span class="on">Efectivo</span><span>Tarjeta</span><span
+        >Transferencia</span
+      >
+    </div>
+    <div class="mc-row"><span>Recibido</span><b>L 1,000.00</b></div>
+    <div class="mc-row"><span>Cambio</span><b>L 220.00</b></div>
+    <div class="mc-cta">Cobrar e imprimir factura</div>
+  </div>
+
+  <div class="mc-invoice">
+    <b class="mc-biz">Restaurante de ejemplo</b>
+    <span>RTN 0000-0000-000000</span>
+    <span>West End, Roatán</span>
+    <hr />
+    <b>FACTURA 000-001-01-00000342</b>
+    <span>CAI 35C2A1-8F4B3E-9A0D7C-61E2F5-0B9A4D-7E</span>
+    <span>Rango 000-001-01-00000001 al 00005000</span>
+    <span>Fecha límite de emisión 31/12/2027</span>
+    <hr />
+    <div class="mc-line">
+      <span>2 Pollo con tajadas</span><span>385.00</span>
+    </div>
+    <div class="mc-line"><span>1 Sopa de caracol</span><span>260.00</span></div>
+    <div class="mc-line"><span>3 Horchata</span><span>135.00</span></div>
+    <hr />
+    <div class="mc-line">
+      <span>Importe gravado 15%</span><span>678.26</span>
+    </div>
+    <div class="mc-line"><span>ISV 15%</span><span>101.74</span></div>
+    <div class="mc-line mc-big"><span>TOTAL L</span><span>780.00</span></div>
+    <span class="mc-legal">Original: cliente · Copia: obligado tributario</span>
+  </div>
+</div>

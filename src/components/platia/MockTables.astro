@@ -1,0 +1,64 @@
+---
+// Mapa de mesas: libres, ocupadas (con tiempo y consumo) y por cobrar.
+type Table = {
+  id: string;
+  seats: number;
+  state: "libre" | "ocupada" | "cobrar";
+  time?: string;
+  total?: string;
+  wide?: boolean;
+};
+const tables: Table[] = [
+  { id: "1", seats: 2, state: "libre" },
+  { id: "2", seats: 4, state: "ocupada", time: "18 min", total: "L 540" },
+  { id: "3", seats: 4, state: "libre" },
+  {
+    id: "4",
+    seats: 6,
+    state: "ocupada",
+    time: "6 min",
+    total: "L 780",
+    wide: true,
+  },
+  { id: "5", seats: 2, state: "cobrar", total: "L 410" },
+  { id: "6", seats: 4, state: "libre" },
+  { id: "7", seats: 4, state: "ocupada", time: "32 min", total: "L 1,260" },
+  { id: "8", seats: 6, state: "libre" },
+];
+const label = { libre: "Libre", ocupada: "Ocupada", cobrar: "Por cobrar" };
+---
+
+<div
+  class="mock mock-tables"
+  role="img"
+  aria-label="Mapa de mesas del salón: cada mesa muestra si está libre, ocupada con su tiempo y consumo, o lista para cobrar."
+>
+  <div class="mt-top">
+    <div class="seg">
+      <span class="on">Salón</span><span>Terraza</span><span>Barra</span>
+    </div>
+    <div class="mt-legend">
+      <span><i class="dot dot-free"></i>Libre</span>
+      <span><i class="dot dot-busy"></i>Ocupada</span>
+      <span><i class="dot dot-pay"></i>Por cobrar</span>
+    </div>
+  </div>
+  <div class="mt-floor">
+    {
+      tables.map(t => (
+        <div class:list={["mt-table", `is-${t.state}`, { wide: t.wide }]}>
+          <span class="mt-id">Mesa {t.id}</span>
+          <span class="mt-meta">
+            {t.state === "libre" ? `${t.seats} sillas` : label[t.state]}
+          </span>
+          {t.total && (
+            <span class="mt-foot">
+              {t.time && <span>{t.time}</span>}
+              <b>{t.total}</b>
+            </span>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</div>

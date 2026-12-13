@@ -1,0 +1,55 @@
+---
+// Hoja de un platillo en la tablet: extras con precio y observaciones.
+const extras = [
+  { name: "Extra queso", price: "+ L 25", on: true },
+  { name: "Aguacate", price: "+ L 30", on: false },
+  { name: "Tajadas extra", price: "+ L 20", on: false },
+];
+const quick = ["Sin cebolla", "Sin picante", "Bien cocido", "Para llevar"];
+---
+
+<div
+  class="mock mock-dish"
+  role="img"
+  aria-label="Detalle de un platillo en la tablet: cantidad, extras con precio y observaciones rápidas para la cocina."
+>
+  <div class="md-head">
+    <div>
+      <b>Pollo con tajadas</b>
+      <span class="muted">Pollo frito, tajadas, repollo y aderezo</span>
+    </div>
+    <span class="md-price">L 180</span>
+  </div>
+
+  <div class="md-block">
+    <span class="md-label">Cantidad</span>
+    <div class="stepper"><span>−</span><b>2</b><span>+</span></div>
+  </div>
+
+  <div class="md-block col">
+    <span class="md-label">Extras</span>
+    {
+      extras.map(e => (
+        <div class:list={["md-extra", { on: e.on }]}>
+          <i class="check" />
+          <span>{e.name}</span>
+          <span class="muted">{e.price}</span>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="md-block col">
+    <span class="md-label">Observaciones para cocina</span>
+    <div class="md-quick">
+      {
+        quick.map((q, i) => (
+          <span class:list={["chip", { on: i === 0 }]}>{q}</span>
+        ))
+      }
+    </div>
+    <div class="md-note">Uno sin cebolla<i class="caret"></i></div>
+  </div>
+
+  <div class="md-add">Agregar al pedido · L 385</div>
+</div>
