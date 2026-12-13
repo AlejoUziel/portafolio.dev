@@ -2202,22 +2202,6 @@
   color: var(--navy);
 }
 
-/* footer: logo gigante */
-.foot {
-  overflow: hidden;
-}
-
-.foot-giant {
-  display: flex;
-  justify-content: center;
-  padding: clamp(3rem, 8vw, 6rem) clamp(20px, 4vw, 40px) 0;
-}
-
-.foot-giant .logo {
-  width: min(1100px, 100%);
-  background: linear-gradient(180deg, var(--navy), #0a4bc4);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .md-add.shine::after,
   .mk-ticket.glow,
@@ -2232,6 +2216,7 @@
 }
 
 .js-intro .intro {
+  will-change: transform;
   position: fixed;
   inset: 0;
   z-index: 200;
@@ -2246,6 +2231,7 @@
 }
 
 .intro-logo {
+  will-change: transform, opacity;
   width: min(520px, 78vw);
   overflow: visible;
   visibility: hidden;

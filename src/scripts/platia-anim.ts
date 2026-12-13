@@ -120,7 +120,7 @@ function initIntro(): number {
     strokeDashoffset: 1,
   });
   gsap.set(neck, { scaleY: 0, transformOrigin: "50% 100%" });
-  gsap.set(letters, { y: 140 });
+  gsap.set(letters, { y: 140, autoAlpha: 0 });
   gsap.set(svg, { visibility: "visible" });
 
   const done = () => {
@@ -134,33 +134,45 @@ function initIntro(): number {
     onComplete: done,
   });
 
+  // Un solo movimiento continuo: cada etapa empieza antes de que termine
+  // la anterior y las curvas son suaves, para que no haya tirones.
   // 1. Los dientes del tenedor se dibujan desde la punta.
   tl.to(tines, {
     strokeDashoffset: 0,
-    duration: 0.4,
-    stagger: 0.07,
-    ease: "power2.out",
+    duration: 0.55,
+    stagger: 0.06,
+    ease: "sine.in",
   })
-    .to(neck, { scaleY: 1, duration: 0.25, ease: "power2.out" }, "-=0.1")
+    .to(neck, { scaleY: 1, duration: 0.3, ease: "sine.inOut" }, "-=0.25")
     // 2. El trazo sube por el mango y da la vuelta a la P.
-    .to(stem, { strokeDashoffset: 0, duration: 1.25 }, "-=0.05")
+    .to(
+      stem,
+      { strokeDashoffset: 0, duration: 1.5, ease: "sine.inOut" },
+      "-=0.15"
+    )
     // 3. "Platia" sube letra por letra.
     .to(
       letters,
-      { y: 0, duration: 0.7, stagger: 0.07, ease: "power3.out" },
-      "-=0.3"
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: 1,
+        stagger: 0.07,
+        ease: "expo.out",
+      },
+      "-=0.55"
     )
-    .addLabel("out", "+=0.45")
-    // 4. Sale el logo y la cortina azul sube.
+    .addLabel("out", "-=0.2")
+    // 4. El logo se desvanece mientras la cortina azul sube.
     .to(
       svg,
-      { scale: 0.94, autoAlpha: 0, duration: 0.4, ease: "power2.in" },
+      { scale: 0.96, y: -30, autoAlpha: 0, duration: 0.7, ease: "sine.inOut" },
       "out"
     )
     .to(
       intro,
-      { yPercent: -100, duration: 0.85, ease: "power4.inOut" },
-      "-=0.1"
+      { yPercent: -100, duration: 1.1, ease: "expo.inOut" },
+      "out+=0.15"
     );
 
   // Un clic o una tecla salta la entrada.
@@ -168,7 +180,7 @@ function initIntro(): number {
   intro.addEventListener("click", skip, { once: true });
   addEventListener("keydown", skip, { once: true });
 
-  return tl.duration() - 0.55;
+  return tl.duration() - 0.7;
 }
 
 function initHero(delay = 0) {
@@ -768,27 +780,6 @@ function initPlan() {
   });
 }
 
-/* ---------- footer: logo gigante que sube ---------- */
-function initFooter() {
-  const giant = $(".foot-giant .logo");
-  if (!giant) return;
-  gsap.fromTo(
-    giant,
-    { yPercent: 60, autoAlpha: 0.2 },
-    {
-      yPercent: 0,
-      autoAlpha: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".foot",
-        start: "top bottom",
-        end: "bottom bottom",
-        scrub: true,
-      },
-    }
-  );
-}
-
 initChrome();
 if (!reduce) {
   initHero(initIntro());
@@ -798,7 +789,6 @@ if (!reduce) {
   initHow();
   initBenefits();
   initPlan();
-  initFooter();
 }
 root.classList.remove("js-anim");
 if (reduce) root.classList.remove("js-intro");
