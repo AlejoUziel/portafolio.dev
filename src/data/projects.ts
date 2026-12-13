@@ -2,6 +2,7 @@ import type { ImageMetadata } from "astro";
 import paradiseImg from "@/assets/projects/roatan-paradise-adventures.png";
 import oceanCodeImg from "@/assets/projects/ocean-code.png";
 import familyToursImg from "@/assets/projects/roatan-family-tours.png";
+import platiaImg from "@/assets/projects/platia.png";
 
 export type Project = {
   image: ImageMetadata;
@@ -12,6 +13,14 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    title: "Platia",
+    image: platiaImg,
+    description:
+      "Sistema para restaurantes en Honduras: pedidos en tablet, pantalla de cocina, cobro y factura SAR, aun sin internet. Página de venta con animaciones.",
+    url: "/platia/",
+    tags: ["SaaS", "Restaurantes", "Animación"],
+  },
   {
     title: "Roatán Paradise Adventures",
     image: paradiseImg,

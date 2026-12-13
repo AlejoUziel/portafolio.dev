@@ -25,6 +25,7 @@ Ayudo a negocios de **cualquier sector** a crecer en internet: restaurantes, tie
 
 ## Proyectos
 
+- [**Platia**](/platia/) — Sistema para restaurantes en Honduras: pedidos en tablet, pantalla de cocina, cobro y factura según el SAR, aun sin internet.
 - [**Roatán Paradise Adventures**](https://roatanparadiseadventures.com/) — Sitio para un tour operator con excursiones, precios y reservación en línea.
 - [**Ocean Code**](https://oceancoderoatan.com/) — Sitio para una empresa de software: servicios, productos como Manage X y Platia, formulario de cotización y contacto por WhatsApp.
 - [**Roatán Family Tours**](https://www.roatanfamilytours.com/) — Plataforma de experiencias familiares con un diseño que genera confianza y convierte visitantes en clientes.

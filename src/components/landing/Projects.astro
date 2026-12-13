@@ -14,37 +14,41 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
   <ul class="projects">
     {
-      projects.map((p, i) => (
-        <li
-          class="proj reveal"
-          style={`--c:${projectColors[i % projectColors.length]}`}
-        >
-          <a
-            href={p.url ?? "#contacto"}
-            target={p.url ? "_blank" : undefined}
-            rel={p.url ? "noopener" : undefined}
-            data-cursor="Visitar ↗"
+      projects.map((p, i) => {
+        // Las páginas de este mismo sitio (como /platia/) abren en la misma pestaña.
+        const external = p.url?.startsWith("http");
+        return (
+          <li
+            class="proj reveal"
+            style={`--c:${projectColors[i % projectColors.length]}`}
           >
-            <span class="proj-n mono">/{num(i)}</span>
-            <span class="proj-img">
-              <Image
-                src={p.image}
-                alt={`Captura del sitio ${p.title}`}
-                widths={[320, 640]}
-                sizes="(max-width: 1000px) 80vw, 260px"
-                loading="lazy"
-              />
-            </span>
-            <span class="proj-name">{p.title}</span>
-            <span class="proj-desc">{p.description}</span>
-            <span class="proj-tags">
-              {p.tags.map(t => (
-                <i>{t}</i>
-              ))}
-            </span>
-          </a>
-        </li>
-      ))
+            <a
+              href={p.url ?? "#contacto"}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener" : undefined}
+              data-cursor="Visitar ↗"
+            >
+              <span class="proj-n mono">/{num(i)}</span>
+              <span class="proj-img">
+                <Image
+                  src={p.image}
+                  alt={`Captura del sitio ${p.title}`}
+                  widths={[320, 640]}
+                  sizes="(max-width: 1000px) 80vw, 260px"
+                  loading="lazy"
+                />
+              </span>
+              <span class="proj-name">{p.title}</span>
+              <span class="proj-desc">{p.description}</span>
+              <span class="proj-tags">
+                {p.tags.map(t => (
+                  <i>{t}</i>
+                ))}
+              </span>
+            </a>
+          </li>
+        );
+      })
     }
     <li class="proj proj-next reveal">
       <a href="#contacto" data-cursor="Hablemos">
