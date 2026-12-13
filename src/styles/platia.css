@@ -2225,3 +2225,28 @@
     animation: none;
   }
 }
+
+/* entrada: logo que se dibuja (solo con la clase js-intro en <html>) */
+.intro {
+  display: none;
+}
+
+.js-intro .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  cursor: pointer;
+}
+
+.js-intro body {
+  overflow: hidden;
+}
+
+.intro-logo {
+  width: min(520px, 78vw);
+  overflow: visible;
+  visibility: hidden;
+}

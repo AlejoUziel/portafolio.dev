@@ -102,11 +102,80 @@ function splitUp(el: HTMLElement, tl?: gsap.core.Timeline, at?: gsap.Position) {
 }
 
 /* ---------- portada ---------- */
-function initHero() {
+/* ---------- entrada: el logo se dibuja desde el mango del tenedor ---------- */
+// Devuelve en cuántos segundos debe empezar la portada.
+function initIntro(): number {
+  const intro = $("#intro");
+  if (!intro || !root.classList.contains("js-intro")) return 0;
+
+  const q = gsap.utils.selector(intro);
+  const svg = q(".intro-logo")[0];
+  const tines = q(".intro-tine");
+  const stem = q(".intro-stem");
+  const neck = q(".intro-neck");
+  const letters = q(".intro-letter");
+
+  gsap.set([...tines, ...stem], {
+    strokeDasharray: "1 2",
+    strokeDashoffset: 1,
+  });
+  gsap.set(neck, { scaleY: 0, transformOrigin: "50% 100%" });
+  gsap.set(letters, { y: 140 });
+  gsap.set(svg, { visibility: "visible" });
+
+  const done = () => {
+    root.classList.remove("js-intro");
+    intro.remove();
+  };
+
+  const tl = gsap.timeline({
+    delay: 0.25,
+    defaults: { ease: "power2.inOut" },
+    onComplete: done,
+  });
+
+  // 1. Los dientes del tenedor se dibujan desde la punta.
+  tl.to(tines, {
+    strokeDashoffset: 0,
+    duration: 0.4,
+    stagger: 0.07,
+    ease: "power2.out",
+  })
+    .to(neck, { scaleY: 1, duration: 0.25, ease: "power2.out" }, "-=0.1")
+    // 2. El trazo sube por el mango y da la vuelta a la P.
+    .to(stem, { strokeDashoffset: 0, duration: 1.25 }, "-=0.05")
+    // 3. "Platia" sube letra por letra.
+    .to(
+      letters,
+      { y: 0, duration: 0.7, stagger: 0.07, ease: "power3.out" },
+      "-=0.3"
+    )
+    .addLabel("out", "+=0.45")
+    // 4. Sale el logo y la cortina azul sube.
+    .to(
+      svg,
+      { scale: 0.94, autoAlpha: 0, duration: 0.4, ease: "power2.in" },
+      "out"
+    )
+    .to(
+      intro,
+      { yPercent: -100, duration: 0.85, ease: "power4.inOut" },
+      "-=0.1"
+    );
+
+  // Un clic o una tecla salta la entrada.
+  const skip = () => tl.progress() < 0.8 && tl.seek("out");
+  intro.addEventListener("click", skip, { once: true });
+  addEventListener("keydown", skip, { once: true });
+
+  return tl.duration() - 0.55;
+}
+
+function initHero(delay = 0) {
   const h1 = $(".hero h1");
   const device = $(".hero .device");
   const ticket = $(".float-ticket");
-  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  const tl = gsap.timeline({ delay, defaults: { ease: "power3.out" } });
 
   if (h1) {
     const split = SplitText.create(h1, {
@@ -722,7 +791,7 @@ function initFooter() {
 
 initChrome();
 if (!reduce) {
-  initHero();
+  initHero(initIntro());
   initSpotlights();
   initMagnetic();
   initReveals();
@@ -732,5 +801,6 @@ if (!reduce) {
   initFooter();
 }
 root.classList.remove("js-anim");
+if (reduce) root.classList.remove("js-intro");
 // Las fuentes cambian medidas: recalcular posiciones cuando terminen de cargar.
 document.fonts?.ready.then(() => ScrollTrigger.refresh());
