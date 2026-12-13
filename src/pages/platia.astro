@@ -155,6 +155,7 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
 
 <PlatiaLayout title={title} description={description} jsonLd={jsonLd}>
   <header class="nav">
+    <div class="progress" aria-hidden="true"></div>
     <div class="wrap nav-in">
       <a href="#main" class="brand" aria-label="Platia, inicio">
         <span class="logo" role="img" aria-label="Platia"></span>
@@ -164,13 +165,14 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
         <a href="#beneficios">Beneficios</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
-      <a href="#demo" class="btn btn-cyan btn-sm">Agendar demo</a>
+      <a href="#demo" class="btn btn-cyan btn-sm" data-magnetic>Agendar demo</a>
     </div>
   </header>
 
   <main id="main">
     <!-- Portada -->
-    <section class="hero">
+    <section class="hero" data-spot>
+      <div class="dots" aria-hidden="true"></div>
       <div class="wrap hero-in">
         <div class="hero-copy">
           <h1>Que ningún pedido se pierda entre la mesa y la cocina.</h1>
@@ -181,8 +183,12 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
             internet.
           </p>
           <div class="cta-row">
-            <a href="#demo" class="btn btn-cyan">Agendar una demo</a>
-            <a href="#como-funciona" class="btn btn-ghost">Ver cómo funciona</a>
+            <a href="#demo" class="btn btn-cyan" data-magnetic
+              >Agendar una demo</a
+            >
+            <a href="#como-funciona" class="btn btn-ghost" data-magnetic
+              >Ver cómo funciona</a
+            >
           </div>
           <p class="reassure">
             Demo sin compromiso. Te respondemos en menos de 24 horas.
@@ -258,7 +264,7 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
       </div>
       <div class="wrap">
         <p class="guide">
-          Platia está hecho en Roatán para restaurantes hondureños:
+          Platia está hecho en Roatán para restaurantes hondureños:{" "}
           <strong>precios en lempiras, ISV y facturas del SAR</strong> desde el primer
           día, y un sistema que no se detiene cuando falla la conexión.
         </p>
@@ -322,14 +328,25 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
                 cuando vuelve la conexión todo se respalda en la nube.
               </p>
             </div>
+            <span
+              class="net-status"
+              aria-hidden="true"
+              data-on="En línea · respaldando en la nube"
+              data-off="Sin internet · sigues vendiendo"
+              >En línea · respaldando en la nube</span
+            >
             <div class="net" aria-hidden="true">
               <span class="net-node net-cloud">Nube<small>respaldo</small></span
               >
-              <span class="net-link net-link-dash"></span>
+              <span class="net-link net-link-dash"
+                ><i class="pkt pkt-cloud"></i></span
+              >
               <span class="net-node net-main"
                 >Caja<small>servidor local</small></span
               >
               <div class="net-kids">
+                <i class="pkt pkt-1"></i><i class="pkt pkt-2"></i><i
+                  class="pkt pkt-3"></i>
                 <span class="net-node">Tablet</span>
                 <span class="net-node">Tablet</span>
                 <span class="net-node">Cocina</span>
@@ -388,7 +405,7 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
         <div class="sec-head left">
           <h2>Preguntas frecuentes</h2>
           <p>
-            ¿Tienes otra duda?
+            ¿Tienes otra duda?{" "}
             <a href={contact.whatsapp} target="_blank" rel="noopener"
               >Escríbenos por WhatsApp</a
             >.
@@ -408,7 +425,8 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
     </section>
 
     <!-- Contacto -->
-    <section class="demo" id="demo">
+    <section class="demo" id="demo" data-spot>
+      <div class="dots" aria-hidden="true"></div>
       <div class="wrap demo-in">
         <div class="demo-copy">
           <h2>Mira Platia funcionando con un menú como el tuyo</h2>
@@ -504,7 +522,7 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
               placeholder="Cuántas mesas tienes, en qué ciudad estás, qué te gustaría resolver…"
             ></textarea>
           </div>
-          <button type="submit" class="btn btn-navy full"
+          <button type="submit" class="btn btn-navy full" data-magnetic
             >Quiero una demo</button
           >
         </form>
@@ -513,10 +531,13 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
   </main>
 
   <footer class="foot">
+    <div class="foot-giant" aria-hidden="true"><span class="logo"></span></div>
     <div class="wrap foot-in">
       <span class="logo logo-sm" role="img" aria-label="Platia"></span>
       <p>
-        Sistema para restaurantes, hecho en Roatán, Honduras. Desarrollado por
+        Sistema para restaurantes, hecho en Roatán, Honduras. Desarrollado por{
+          " "
+        }
         <a href="/">uziel.dev</a>.
       </p>
     </div>
