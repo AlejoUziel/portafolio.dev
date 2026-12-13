@@ -130,7 +130,7 @@ const jsonLd = JSON.stringify({
         "@type": "ListItem",
         position: i + 1,
         name: p.title,
-        url: p.url,
+        url: p.url && new URL(p.url, home).href,
       })),
     },
   ],
