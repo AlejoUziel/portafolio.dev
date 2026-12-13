@@ -94,6 +94,23 @@ export default defineConfig({
       weights: [400, 500, 700],
       styles: ["normal"],
     },
+    // Fuentes de la página de Platia (/platia)
+    {
+      name: "Bricolage Grotesque",
+      cssVariable: "--font-bricolage",
+      provider: fontProviders.google(),
+      fallbacks: ["system-ui", "sans-serif"],
+      weights: [600, 700, 800],
+      styles: ["normal"],
+    },
+    {
+      name: "Figtree",
+      cssVariable: "--font-figtree",
+      provider: fontProviders.google(),
+      fallbacks: ["system-ui", "sans-serif"],
+      weights: [400, 500, 600, 700],
+      styles: ["normal"],
+    },
     {
       name: "JetBrains Mono",
       cssVariable: "--font-jetbrains-mono",

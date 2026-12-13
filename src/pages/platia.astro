@@ -1,0 +1,524 @@
+---
+// Página de venta de Platia, el sistema para restaurantes.
+// Diseño propio (no usa el estilo del portafolio). Mensaje con StoryBrand:
+// problema del restaurante → Platia como guía → plan → llamado a la acción.
+import PlatiaLayout from "@/layouts/PlatiaLayout.astro";
+import MockOrder from "@/components/platia/MockOrder.astro";
+import MockTables from "@/components/platia/MockTables.astro";
+import MockDish from "@/components/platia/MockDish.astro";
+import MockKitchen from "@/components/platia/MockKitchen.astro";
+import MockCheckout from "@/components/platia/MockCheckout.astro";
+import { contact } from "@/data/landing";
+
+const title = "Platia | Sistema para restaurantes en Honduras";
+const description =
+  "Pedidos en tablet, pantalla de cocina, cobro y factura con los datos del SAR. Platia sigue funcionando aunque se vaya el internet. Agenda una demo.";
+
+const pains = [
+  {
+    title: "La comanda llega incompleta",
+    text: "El cliente pidió sin cebolla, pero la nota se quedó en la libreta del mesero y el plato regresa a la cocina.",
+  },
+  {
+    title: "Un pedido se queda olvidado",
+    text: "Nadie nota que la mesa 7 lleva media hora esperando hasta que el cliente reclama.",
+  },
+  {
+    title: "La caja no cuadra al cierre",
+    text: "Sumar comandas a mano al final de la noche toma tiempo y casi siempre falta o sobra dinero.",
+  },
+  {
+    title: "Sin internet, no se factura",
+    text: "Se cae la conexión un sábado lleno y el sistema en línea deja de cobrar.",
+  },
+];
+
+const steps = [
+  {
+    id: "mesas",
+    short: "Mesas",
+    title: "Ves todo el salón de un vistazo",
+    text: "El mapa de mesas muestra cuáles están libres, cuáles llevan rato esperando y cuáles piden la cuenta. El encargado sabe dónde hace falta un mesero sin recorrer el local.",
+    points: [
+      "Salón, terraza y barra por separado",
+      "Tiempo y consumo de cada mesa ocupada",
+    ],
+    mock: MockTables,
+  },
+  {
+    id: "tablet",
+    short: "Tablet",
+    title: "El mesero toma la orden en la tablet",
+    text: "Elige el platillo, marca los extras y escribe las observaciones del cliente. Con un toque la orden llega a la cocina, sin papelitos ni letra difícil de leer.",
+    points: [
+      "Extras con su precio, sumados solos",
+      "Observaciones rápidas por platillo",
+    ],
+    mock: MockDish,
+  },
+  {
+    id: "cocina",
+    short: "Cocina",
+    title: "La cocina ve cada pedido al instante",
+    text: "Las comandas aparecen en orden de llegada, con las observaciones a la vista. Si una se atrasa, se pinta de rojo para que nadie la pierda.",
+    points: [
+      "Lista de próximos platos para adelantar",
+      "Modo oscuro, cómodo junto a la plancha",
+    ],
+    mock: MockKitchen,
+  },
+  {
+    id: "caja",
+    short: "Caja",
+    title: "La caja cobra y factura en segundos",
+    text: "La cuenta ya está sumada. Cobras en efectivo, tarjeta o transferencia e imprimes la factura con CAI, rango autorizado e ISV. Al final del día, el cierre de caja sale solo.",
+    points: [
+      "Factura con los datos que pide el SAR",
+      "Cierre de caja por forma de pago",
+    ],
+    mock: MockCheckout,
+  },
+];
+
+const plan = [
+  {
+    title: "Nos escribes",
+    text: "Llenas el formulario o nos escribes por WhatsApp. Te mostramos Platia con un menú como el tuyo.",
+  },
+  {
+    title: "Lo dejamos listo",
+    text: "Cargamos tu menú, tus mesas y tus datos de facturación, y conectamos tablets, cocina y caja.",
+  },
+  {
+    title: "Tu equipo empieza a vender",
+    text: "Capacitamos a meseros, cocina y caja. Seguimos cerca las primeras semanas para resolver dudas.",
+  },
+];
+
+const faqs = [
+  {
+    q: "¿Cuánto cuesta Platia?",
+    a: "Es una suscripción mensual que depende de cuántos dispositivos y sucursales tengas. En la demo te damos el precio exacto para tu restaurante, sin compromiso.",
+  },
+  {
+    q: "¿Tengo que comprar equipo nuevo?",
+    a: "No necesariamente. Platia funciona en el navegador, así que sirven tablets y computadoras que ya tengas, si son recientes. Para los tickets y facturas se usa una impresora térmica; si no tienes, te decimos cuál conviene.",
+  },
+  {
+    q: "¿Qué pasa si se va el internet?",
+    a: "Sigues trabajando. La computadora de caja funciona como servidor dentro del restaurante y las tablets y la cocina se conectan a ella por el WiFi del local. Cuando vuelve el internet, todo se respalda en la nube.",
+  },
+  {
+    q: "¿La factura cumple con el SAR?",
+    a: "Platia imprime la factura con CAI, rango autorizado, fecha límite de emisión e ISV. Tú tramitas el CAI con el SAR y nosotros lo cargamos en el sistema; Platia te avisa antes de que se acabe el rango.",
+  },
+  {
+    q: "¿Mi equipo va a saber usarlo?",
+    a: "Las pantallas tienen botones grandes y pocas opciones a la vez, pensadas para usarse con prisa. Incluimos una capacitación para meseros, cocina y caja.",
+  },
+  {
+    q: "¿Mis datos están seguros?",
+    a: "Cada usuario entra con su propia clave y la información se respalda en la nube. Si se daña una computadora, tu menú y tus ventas no se pierden.",
+  },
+];
+
+const home = new URL("/", Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "Platia",
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory: "Punto de venta para restaurantes",
+      operatingSystem: "Web",
+      description,
+      url: new URL("/platia/", Astro.site).href,
+      image: new URL("platia/og-platia.png", Astro.site).href,
+      inLanguage: "es-HN",
+      areaServed: { "@type": "Country", name: "Honduras" },
+      publisher: { "@type": "Organization", name: "uziel.dev", url: home },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(f => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+};
+
+const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
+---
+
+<PlatiaLayout title={title} description={description} jsonLd={jsonLd}>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="#main" class="brand" aria-label="Platia, inicio">
+        <span class="logo" role="img" aria-label="Platia"></span>
+      </a>
+      <nav aria-label="Secciones">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <a href="#demo" class="btn btn-cyan btn-sm">Agendar demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Portada -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <h1>Que ningún pedido se pierda entre la mesa y la cocina.</h1>
+          <p class="lead">
+            Platia es el sistema para restaurantes en Honduras. El mesero toma
+            la orden en la tablet, la cocina la ve al instante y la caja cobra e
+            imprime la factura con los datos del SAR. Aunque se vaya el
+            internet.
+          </p>
+          <div class="cta-row">
+            <a href="#demo" class="btn btn-cyan">Agendar una demo</a>
+            <a href="#como-funciona" class="btn btn-ghost">Ver cómo funciona</a>
+          </div>
+          <p class="reassure">
+            Demo sin compromiso. Te respondemos en menos de 24 horas.
+          </p>
+        </div>
+
+        <div class="hero-shot">
+          <div class="device tablet">
+            <MockOrder />
+          </div>
+          <div class="float-ticket" aria-hidden="true">
+            <div class="ft-head">
+              <b>Mesa 4</b><span>Enviado a cocina</span>
+            </div>
+            <div class="ft-line"><b>2</b> Pollo con tajadas</div>
+            <div class="ft-obs">Uno sin cebolla · Extra queso</div>
+            <div class="ft-line"><b>1</b> Sopa de caracol</div>
+            <div class="ft-obs">Sin picante</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <ul class="facts">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"
+              ><path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21zM10 8h4M10 12h4"
+              ></path></svg
+            >
+            Factura con CAI, rango autorizado e ISV
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"
+              ><path
+                d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M3 3l18 18"
+              ></path></svg
+            >
+            Funciona sin internet
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"
+              ><path
+                d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"
+              ></path><circle cx="12" cy="9.5" r="2.5"></circle></svg
+            >
+            Hecho y con soporte en Roatán, Honduras
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Problema -->
+    <section class="problem">
+      <div class="wrap problem-in">
+        <div class="problem-copy">
+          <h2>Un sábado lleno no debería terminar con la caja descuadrada.</h2>
+          <p>
+            Cuando todo depende de papelitos y de la memoria del equipo, los
+            errores llegan justo en las horas de más trabajo. Y cada error lo
+            paga tu cliente o tu bolsillo.
+          </p>
+        </div>
+        <ul class="pains">
+          {
+            pains.map(p => (
+              <li>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="wrap">
+        <p class="guide">
+          Platia está hecho en Roatán para restaurantes hondureños:
+          <strong>precios en lempiras, ISV y facturas del SAR</strong> desde el primer
+          día, y un sistema que no se detiene cuando falla la conexión.
+        </p>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="how" id="como-funciona">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>De la mesa a la factura, en una sola cuenta</h2>
+          <p>
+            Tablets para los meseros, una pantalla en la cocina y la computadora
+            de caja. Todo conectado.
+          </p>
+        </div>
+        <ol class="flow" aria-label="Recorrido de un pedido">
+          {
+            steps.map(s => (
+              <li>
+                <a href={`#${s.id}`}>{s.short}</a>
+              </li>
+            ))
+          }
+        </ol>
+
+        {
+          steps.map(s => (
+            <article class="step" id={s.id}>
+              <div class="step-copy">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <ul class="ticks">
+                  {s.points.map(pt => (
+                    <li>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="step-shot">
+                <s.mock />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section class="benefits" id="beneficios">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Pensado para cómo trabaja un restaurante de verdad</h2>
+        </div>
+        <div class="bento">
+          <div class="b-card b-offline">
+            <div>
+              <h3>Si se va el internet, sigues vendiendo</h3>
+              <p>
+                La computadora de caja es el servidor del restaurante. Las
+                tablets y la cocina se conectan a ella por el WiFi del local, y
+                cuando vuelve la conexión todo se respalda en la nube.
+              </p>
+            </div>
+            <div class="net" aria-hidden="true">
+              <span class="net-node net-cloud">Nube<small>respaldo</small></span
+              >
+              <span class="net-link net-link-dash"></span>
+              <span class="net-node net-main"
+                >Caja<small>servidor local</small></span
+              >
+              <div class="net-kids">
+                <span class="net-node">Tablet</span>
+                <span class="net-node">Tablet</span>
+                <span class="net-node">Cocina</span>
+              </div>
+            </div>
+          </div>
+          <div class="b-card">
+            <h3>Cierre de caja sin calculadora</h3>
+            <p>
+              Ventas del día separadas en efectivo, tarjeta y transferencia,
+              listas para contar y cuadrar.
+            </p>
+          </div>
+          <div class="b-card">
+            <h3>Facturas que el SAR acepta</h3>
+            <p>
+              CAI, rango autorizado y fecha límite en cada factura, con aviso
+              antes de que se acabe el rango.
+            </p>
+          </div>
+          <div class="b-card b-wide">
+            <h3>Hecho para usarse con prisa</h3>
+            <p>
+              Botones grandes para tocar con el pulgar, pocas opciones en cada
+              pantalla y respuestas al instante. Un mesero nuevo lo aprende en
+              su primer turno.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plan -->
+    <section class="plan">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Empezar es sencillo</h2>
+          <p>Nosotros hacemos la configuración. Tú sigues atendiendo.</p>
+        </div>
+        <ol class="plan-list">
+          {
+            plan.map(p => (
+              <li>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- Preguntas -->
+    <section class="faq" id="preguntas">
+      <div class="wrap faq-in">
+        <div class="sec-head left">
+          <h2>Preguntas frecuentes</h2>
+          <p>
+            ¿Tienes otra duda?
+            <a href={contact.whatsapp} target="_blank" rel="noopener"
+              >Escríbenos por WhatsApp</a
+            >.
+          </p>
+        </div>
+        <div class="faq-list">
+          {
+            faqs.map(f => (
+              <details>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="demo" id="demo">
+      <div class="wrap demo-in">
+        <div class="demo-copy">
+          <h2>Mira Platia funcionando con un menú como el tuyo</h2>
+          <p>
+            Estamos abriendo cupos para los primeros restaurantes. Déjanos tus
+            datos y te contactamos para agendar una demo, sin compromiso.
+          </p>
+          <ul class="demo-alt">
+            <li>
+              <a href={contact.whatsapp} target="_blank" rel="noopener"
+                >WhatsApp {contact.phone}</a
+              >
+            </li>
+            <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          </ul>
+        </div>
+
+        <form
+          class="form"
+          id="platia-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          data-whatsapp={contact.whatsapp}
+        >
+          <input type="hidden" name="access_key" value={contact.formKey} />
+          <input
+            type="hidden"
+            name="subject"
+            value="Platia: nueva solicitud de demo"
+          />
+          <input type="hidden" name="from_name" value="Platia" />
+          <input type="hidden" name="redirect" value={thanksUrl} />
+          <input
+            type="checkbox"
+            name="botcheck"
+            class="honey"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+
+          <p class="form-msg ok" id="pf-ok" role="status" hidden>
+            ¡Listo! Recibimos tus datos. Te escribimos pronto para agendar la
+            demo.
+          </p>
+          <p class="form-msg err" id="pf-err" role="alert" hidden>
+            No se pudo enviar. Escríbenos por WhatsApp al {contact.phone}.
+          </p>
+
+          <div class="field">
+            <label for="pf-nombre">Tu nombre</label>
+            <input id="pf-nombre" name="nombre" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="pf-restaurante">Restaurante</label>
+            <input
+              id="pf-restaurante"
+              name="restaurante"
+              required
+              autocomplete="organization"
+            />
+          </div>
+          <div class="field">
+            <label for="pf-tel">Teléfono o WhatsApp</label>
+            <input
+              id="pf-tel"
+              name="telefono"
+              type="tel"
+              required
+              autocomplete="tel"
+              inputmode="tel"
+            />
+          </div>
+          <div class="field">
+            <label for="pf-email"
+              >Correo <span class="opt">(opcional)</span></label
+            >
+            <input
+              id="pf-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+            />
+          </div>
+          <div class="field full">
+            <label for="pf-msg"
+              >Mensaje <span class="opt">(opcional)</span></label
+            >
+            <textarea
+              id="pf-msg"
+              name="mensaje"
+              rows="3"
+              placeholder="Cuántas mesas tienes, en qué ciudad estás, qué te gustaría resolver…"
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-navy full"
+            >Quiero una demo</button
+          >
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span class="logo logo-sm" role="img" aria-label="Platia"></span>
+      <p>
+        Sistema para restaurantes, hecho en Roatán, Honduras. Desarrollado por
+        <a href="/">uziel.dev</a>.
+      </p>
+    </div>
+  </footer>
+</PlatiaLayout>

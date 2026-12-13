@@ -1,0 +1,79 @@
+---
+// Layout propio de la página de venta de Platia (/platia).
+// No comparte estilos con el portafolio: Platia tiene su propia marca.
+import { Font } from "astro:assets";
+import config from "@/config";
+import "@/styles/platia.css";
+
+type Props = {
+  title: string;
+  description: string;
+  /** Datos estructurados extra (schema.org) de la página. */
+  jsonLd?: object;
+};
+
+const { title, description, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL("platia/og-platia.png", Astro.site).href;
+---
+
+<!doctype html>
+<html lang="es-HN" class="platia">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es-HN" href={canonical} />
+    <link rel="alternate" hreflang="es" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <link rel="icon" type="image/png" href="/platia/icon-platia.png" />
+    <link rel="apple-touch-icon" href="/platia/apple-touch-icon.png" />
+    <meta name="theme-color" content="#002B7D" />
+
+    <Font cssVariable="--font-bricolage" preload />
+    <Font cssVariable="--font-figtree" preload />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_HN" />
+    <meta property="og:site_name" content="Platia" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Platia, sistema para restaurantes" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {
+      config.site.googleVerification && (
+        <meta
+          name="google-site-verification"
+          content={config.site.googleVerification}
+        />
+      )
+    }
+    {
+      jsonLd && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(jsonLd)}
+        />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <slot />
+    <script>
+      import "@/scripts/platia.js";
+    </script>
+  </body>
+</html>
