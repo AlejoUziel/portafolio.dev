@@ -895,7 +895,8 @@
 }
 
 .field input:focus,
-.field textarea:focus {
+.field textarea:focus,
+.field select:focus {
   border-color: var(--navy);
   outline: 3px solid var(--cyan-soft);
   outline-offset: 0;
@@ -941,6 +942,329 @@
 .foot a {
   color: var(--navy);
   font-weight: 600;
+}
+
+/* ---------- funciones (lista completa) ---------- */
+.features,
+.hardware {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.hardware {
+  background: var(--bg-alt);
+}
+
+.feat-grid {
+  columns: 3 18rem;
+  column-gap: 1rem;
+}
+
+.feat-group {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  padding: 1.5rem 1.5rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.feat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.feat-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: var(--cyan-soft);
+  color: var(--navy);
+}
+
+.feat-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.feat-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feat-group li {
+  position: relative;
+  padding: 0.42rem 0 0.42rem 1.7rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.97rem;
+  line-height: 1.4;
+}
+
+.feat-group li::before {
+  content: "";
+  position: absolute;
+  top: 0.62rem;
+  left: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23002B7D' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")
+      center / 0.7rem no-repeat,
+    var(--cyan);
+}
+
+.feat-group li.soon {
+  color: var(--muted);
+}
+
+.feat-group li.soon::before {
+  background: none;
+  border: 2px dashed #b7c3d9;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
+
+/* ---------- equipo e instalación ---------- */
+.hw-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hw-item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.hw-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 11;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at 50% 120%, rgb(41 221 227 / 28%), transparent 60%),
+    var(--cyan-soft);
+}
+
+.hw-art svg {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  overflow: visible;
+}
+
+.hw-art .d {
+  fill: var(--navy);
+}
+.hw-art .s {
+  fill: #e9eef8;
+}
+.hw-art .k {
+  fill: var(--navy-ink);
+}
+.hw-art .w {
+  fill: #fff;
+}
+.hw-art .c {
+  fill: var(--cyan);
+}
+.hw-art .g {
+  fill: #8fa0c2;
+}
+.hw-art .o {
+  fill: #ffd774;
+}
+.hw-art .r {
+  fill: var(--red);
+}
+.hw-art .ln {
+  fill: none;
+  stroke: #b7c3d9;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.hw-art .ln-c {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 3;
+}
+.hw-art .ant {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.hw-art .wave {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.hw-art .bolt {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hw-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.3rem 1.4rem;
+}
+
+.hw-copy h3 {
+  font-size: 1.08rem;
+}
+
+.hw-copy p {
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.hw-qty {
+  align-self: flex-start;
+  margin-top: 0.3rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.hw-service {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  margin-top: 1.5rem;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: 24px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.hw-service h3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+}
+
+.hw-service p {
+  margin: 0.8rem 0 1.6rem;
+  color: var(--on-navy);
+}
+
+.hw-service ol {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: inst;
+}
+
+.hw-service li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  counter-increment: inst;
+}
+
+.hw-service li::before {
+  content: counter(inst);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: var(--navy);
+  font: 700 0.85rem var(--font-head);
+}
+
+/* ---------- prueba gratis ---------- */
+.trial-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(41 221 227 / 16%);
+  color: #fff;
+  font-weight: 600;
+}
+
+.field select {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 0.9rem;
+  border: 1.5px solid #c8d1e1;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+@media (max-width: 1100px) {
+  .hw-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .hw-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hw-service {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .hw-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hw-art {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 /* =====================================================================

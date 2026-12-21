@@ -1,0 +1,186 @@
+---
+// Lista completa de funciones de Platia, agrupada por área del restaurante.
+// `soon: true` marca lo que todavía no está en el sistema: se muestra con la
+// etiqueta "Próximamente". Quitarla solo cuando la función ya exista.
+type Feature = { text: string; soon?: boolean };
+type Group = { id: string; title: string; icon: string; items: Feature[] };
+
+const groups: Group[] = [
+  {
+    id: "salon",
+    title: "Mesas y salón",
+    icon: "M4 10h16M6 10v9M18 10v9M8 5h8l2 5H6z",
+    items: [
+      { text: "Mapa de mesas con tu distribución real" },
+      { text: "Áreas separadas: salón, terraza y barra" },
+      { text: "Colores por estado: libre, ocupada y por cobrar" },
+      { text: "Tiempo que lleva cada mesa ocupada" },
+      { text: "Consumo acumulado de cada mesa" },
+      { text: "Número de personas por mesa" },
+      { text: "Mesa asignada a cada mesero" },
+      { text: "Cambiar un pedido de mesa", soon: true },
+      { text: "Unir mesas para grupos grandes", soon: true },
+      { text: "Reservaciones con hora y nombre", soon: true },
+    ],
+  },
+  {
+    id: "pedidos",
+    title: "Pedidos en tablet",
+    icon: "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2",
+    items: [
+      { text: "Menú por categorías con buscador" },
+      { text: "Extras con precio que se suman solos" },
+      { text: "Observaciones por platillo" },
+      { text: "Notas rápidas: sin cebolla, sin picante, bien cocido" },
+      { text: "Cantidades con botones grandes" },
+      { text: "Agregar platillos a una mesa ya abierta" },
+      { text: "Bebidas que no pasan por cocina" },
+      { text: "Envío a cocina con un toque" },
+      { text: "Aviso al mesero cuando el plato está listo" },
+      { text: "Funciona en tablets y celulares Android o iPad" },
+    ],
+  },
+  {
+    id: "cocina",
+    title: "Pantalla de cocina",
+    icon: "M6 13.9A4 4 0 0 1 7 6a5 5 0 0 1 10 0 4 4 0 0 1 1 7.9V20H6zM6 17h12",
+    items: [
+      { text: "Comandas en orden de llegada" },
+      { text: "Observaciones resaltadas en cada plato" },
+      { text: "Pedidos atrasados en rojo" },
+      { text: "Lista de próximos platos para adelantar" },
+      { text: "Marcar platos y comandas como listos" },
+      { text: "Modo oscuro para junto a la plancha" },
+      { text: "Letra grande que se lee a distancia" },
+      { text: "Actualización al instante, sin recargar" },
+      { text: "Comanda impresa en cocina o barra", soon: true },
+      { text: "Pantallas separadas para cocina y bar", soon: true },
+    ],
+  },
+  {
+    id: "caja",
+    title: "Caja y cobro",
+    icon: "M3 7h18v12H3zM3 11h18M7 15h3",
+    items: [
+      { text: "Cuenta sumada automáticamente" },
+      { text: "Cobro en efectivo, tarjeta o transferencia" },
+      { text: "Pago combinado en varias formas" },
+      { text: "Cálculo del cambio" },
+      { text: "Ticket de pre-cuenta para la mesa" },
+      { text: "Apertura de la gaveta de dinero al cobrar" },
+      { text: "Cierre de caja por forma de pago" },
+      { text: "Entradas y salidas de efectivo durante el turno" },
+      { text: "Dividir la cuenta entre comensales", soon: true },
+      { text: "Descuentos y cortesías con autorización", soon: true },
+      { text: "Propina sugerida en la cuenta", soon: true },
+    ],
+  },
+  {
+    id: "sar",
+    title: "Facturación SAR",
+    icon: "M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21zM10 8h4M10 12h4",
+    items: [
+      { text: "Factura con CAI y rango autorizado" },
+      { text: "Fecha límite de emisión impresa" },
+      { text: "ISV 15 % y 18 % calculados por producto" },
+      { text: "Factura con RTN del cliente" },
+      { text: "Consumidor final sin datos" },
+      { text: "Numeración correlativa automática" },
+      { text: "Aviso antes de que se acabe el rango" },
+      { text: "Aviso antes de la fecha límite del CAI" },
+      { text: "Anulación de facturas con motivo" },
+      { text: "Reimpresión de facturas" },
+      { text: "Notas de crédito", soon: true },
+    ],
+  },
+  {
+    id: "menu",
+    title: "Menú y precios",
+    icon: "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h4",
+    items: [
+      { text: "Precios en lempiras" },
+      { text: "Categorías y orden del menú a tu gusto" },
+      { text: "Extras y modificadores por platillo" },
+      { text: "Ocultar platillos agotados al instante" },
+      { text: "Cambios de precio sin reinstalar nada" },
+      { text: "Carga inicial del menú hecha por nosotros" },
+      { text: "Fotos de los platillos", soon: true },
+      { text: "Combos y precios por horario", soon: true },
+    ],
+  },
+  {
+    id: "reportes",
+    title: "Reportes",
+    icon: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+    items: [
+      { text: "Ventas del día por forma de pago" },
+      { text: "Historial de facturas y cierres" },
+      { text: "Ventas por mesero" },
+      { text: "Platillos más vendidos" },
+      { text: "Ventas por hora del día", soon: true },
+      { text: "Exportar a Excel", soon: true },
+      { text: "Reportes desde el celular del dueño", soon: true },
+    ],
+  },
+  {
+    id: "equipo",
+    title: "Equipo y seguridad",
+    icon: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4",
+    items: [
+      { text: "Clave propia para cada usuario" },
+      { text: "Permisos por rol: mesero, cocina, caja y admin" },
+      { text: "Registro de quién anuló o cambió algo" },
+      { text: "Funciona sin internet, en la red del local" },
+      { text: "Respaldo automático en la nube" },
+      { text: "Tus datos no se pierden si se daña la PC" },
+      { text: "Actualizaciones incluidas" },
+      { text: "Soporte por WhatsApp" },
+      { text: "Inventario de insumos", soon: true },
+      { text: "Varias sucursales en una cuenta", soon: true },
+    ],
+  },
+];
+
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+const ready = groups.reduce(
+  (n, g) => n + g.items.filter(i => !i.soon).length,
+  0
+);
+---
+
+<section class="features" id="funciones">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Todo lo que tu restaurante necesita, en un solo sistema</h2>
+      <p>
+        {ready} funciones listas desde el primer día y {total - ready} más en camino.
+        Todas incluidas en tu suscripción.
+      </p>
+    </div>
+
+    <div class="feat-grid">
+      {
+        groups.map(g => (
+          <section class="feat-group" aria-labelledby={`f-${g.id}`}>
+            <div class="feat-head">
+              <span class="feat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d={g.icon} />
+                </svg>
+              </span>
+              <h3 id={`f-${g.id}`}>{g.title}</h3>
+            </div>
+            <ul>
+              {g.items.map(i => (
+                <li class={i.soon ? "soon" : undefined}>
+                  {i.text}
+                  {i.soon && <span class="tag">Próximamente</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</section>

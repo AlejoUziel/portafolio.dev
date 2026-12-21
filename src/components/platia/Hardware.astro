@@ -1,0 +1,324 @@
+---
+// Equipo recomendado e instalación. Las ilustraciones son SVG propios con los
+// colores de Platia (sin fotos ni marcas de fabricantes).
+type Item = {
+  id: string;
+  title: string;
+  text: string;
+  qty: string;
+  optional?: boolean;
+};
+
+const items: Item[] = [
+  {
+    id: "pc",
+    title: "Computadora de caja",
+    text: "Mini PC con monitor. Es el servidor del restaurante: guarda las ventas y mantiene todo funcionando sin internet.",
+    qty: "1 por local",
+  },
+  {
+    id: "tablet",
+    title: "Tablets para meseros",
+    text: "Tablets de 8 a 10 pulgadas con funda resistente a golpes y derrames. Una por mesero en turno.",
+    qty: "1 por mesero",
+  },
+  {
+    id: "kds",
+    title: "Pantalla de cocina",
+    text: "Monitor o tablet grande montado en la pared, a la altura de la vista del cocinero y lejos del vapor.",
+    qty: "1 por cocina o barra",
+  },
+  {
+    id: "printer",
+    title: "Impresora térmica de 80 mm",
+    text: "Imprime facturas y tickets en segundos, sin tinta. Conectada por red para que cualquier caja la use.",
+    qty: "1 en caja",
+  },
+  {
+    id: "drawer",
+    title: "Gaveta de dinero",
+    text: "Se conecta a la impresora y se abre sola al cobrar en efectivo. Con llave y bandeja para billetes y monedas.",
+    qty: "1 en caja",
+  },
+  {
+    id: "router",
+    title: "Router WiFi del local",
+    text: "Red propia para Platia, separada del WiFi de clientes, para que las tablets nunca se desconecten de la caja.",
+    qty: "1 por local",
+  },
+  {
+    id: "ups",
+    title: "UPS o respaldo de energía",
+    text: "Mantiene encendidos la caja y el router durante un apagón, para terminar de cobrar y cerrar sin perder nada.",
+    qty: "1 en caja",
+  },
+  {
+    id: "kprinter",
+    title: "Impresora de cocina",
+    text: "Para cocinas o barras que prefieren la comanda en papel además de la pantalla.",
+    qty: "Según tu cocina",
+    optional: true,
+  },
+];
+
+const service = [
+  "Visita a tu local para ver dónde va cada equipo",
+  "Instalación de caja, impresora, gaveta y pantalla de cocina",
+  "Red WiFi configurada solo para Platia",
+  "Montaje de la pantalla en la pared de la cocina",
+  "Tablets listas con Platia abierto y bloqueadas para uso del restaurante",
+  "Prueba completa: de la mesa a la factura impresa",
+  "Capacitación a meseros, cocina y caja",
+];
+---
+
+<section class="hardware" id="equipo">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Te instalamos todo el equipo, listo para vender</h2>
+      <p>
+        Usa el equipo que ya tienes o compra con nosotros lo que te falte.
+        Nosotros lo instalamos, lo conectamos y lo dejamos funcionando.
+      </p>
+    </div>
+
+    <ul class="hw-grid">
+      {
+        items.map(it => (
+          <li class="hw-item">
+            <div class="hw-art" aria-hidden="true">
+              {it.id === "pc" && (
+                <svg viewBox="0 0 160 110">
+                  <rect
+                    x="30"
+                    y="12"
+                    width="100"
+                    height="64"
+                    rx="6"
+                    class="d"
+                  />
+                  <rect x="36" y="18" width="88" height="52" rx="2" class="s" />
+                  <rect x="42" y="25" width="34" height="6" rx="2" class="c" />
+                  <rect x="42" y="36" width="24" height="12" rx="2" class="w" />
+                  <rect x="70" y="36" width="24" height="12" rx="2" class="w" />
+                  <rect x="98" y="36" width="20" height="12" rx="2" class="c" />
+                  <rect x="42" y="52" width="76" height="12" rx="2" class="w" />
+                  <path d="M74 76h12l4 16H70z" class="d" />
+                  <rect
+                    x="56"
+                    y="92"
+                    width="48"
+                    height="5"
+                    rx="2.5"
+                    class="d"
+                  />
+                  <rect
+                    x="112"
+                    y="86"
+                    width="34"
+                    height="11"
+                    rx="3"
+                    class="d"
+                  />
+                  <circle cx="139" cy="91.5" r="2" class="c" />
+                </svg>
+              )}
+              {it.id === "tablet" && (
+                <svg viewBox="0 0 160 110">
+                  <rect
+                    x="34"
+                    y="10"
+                    width="92"
+                    height="90"
+                    rx="10"
+                    class="d"
+                  />
+                  <rect x="41" y="17" width="78" height="76" rx="3" class="s" />
+                  <rect x="47" y="23" width="30" height="18" rx="3" class="w" />
+                  <rect x="83" y="23" width="30" height="18" rx="3" class="c" />
+                  <rect x="47" y="45" width="30" height="18" rx="3" class="w" />
+                  <rect x="83" y="45" width="30" height="18" rx="3" class="w" />
+                  <rect x="47" y="69" width="66" height="9" rx="2" class="o" />
+                  <rect
+                    x="47"
+                    y="82"
+                    width="66"
+                    height="7"
+                    rx="3.5"
+                    class="c"
+                  />
+                </svg>
+              )}
+              {it.id === "kds" && (
+                <svg viewBox="0 0 160 110">
+                  <rect x="70" y="4" width="20" height="10" class="g" />
+                  <rect
+                    x="14"
+                    y="14"
+                    width="132"
+                    height="80"
+                    rx="6"
+                    class="d"
+                  />
+                  <rect
+                    x="20"
+                    y="20"
+                    width="120"
+                    height="68"
+                    rx="2"
+                    class="k"
+                  />
+                  <rect x="26" y="26" width="34" height="56" rx="3" class="w" />
+                  <rect x="26" y="26" width="34" height="9" rx="3" class="r" />
+                  <rect x="63" y="26" width="34" height="56" rx="3" class="w" />
+                  <rect x="63" y="26" width="34" height="9" rx="3" class="c" />
+                  <rect
+                    x="100"
+                    y="26"
+                    width="34"
+                    height="56"
+                    rx="3"
+                    class="w"
+                  />
+                  <rect x="100" y="26" width="34" height="9" rx="3" class="c" />
+                  <rect x="30" y="40" width="22" height="4" rx="2" class="d" />
+                  <rect x="30" y="48" width="26" height="6" rx="2" class="o" />
+                  <rect x="67" y="40" width="20" height="4" rx="2" class="d" />
+                  <rect x="67" y="48" width="24" height="4" rx="2" class="g" />
+                  <rect x="104" y="40" width="22" height="4" rx="2" class="d" />
+                  <rect x="104" y="48" width="26" height="6" rx="2" class="o" />
+                </svg>
+              )}
+              {it.id === "printer" && (
+                <svg viewBox="0 0 160 110">
+                  <path d="M60 8h40v44H60z" class="w" />
+                  <path d="M66 16h28M66 23h20M66 30h28M66 37h16" class="ln" />
+                  <path d="M60 8l5 4 5-4 5 4 5-4 5 4 5-4 5 4 5-4" class="ln" />
+                  <rect
+                    x="34"
+                    y="46"
+                    width="92"
+                    height="52"
+                    rx="12"
+                    class="d"
+                  />
+                  <rect x="52" y="44" width="56" height="7" rx="3" class="k" />
+                  <circle cx="110" cy="84" r="4" class="c" />
+                  <rect
+                    x="46"
+                    y="80"
+                    width="30"
+                    height="5"
+                    rx="2.5"
+                    class="g"
+                  />
+                </svg>
+              )}
+              {it.id === "drawer" && (
+                <svg viewBox="0 0 160 110">
+                  <rect
+                    x="20"
+                    y="22"
+                    width="120"
+                    height="44"
+                    rx="6"
+                    class="d"
+                  />
+                  <path d="M14 66h132l-6 28H20z" class="g" />
+                  <rect
+                    x="26"
+                    y="70"
+                    width="108"
+                    height="20"
+                    rx="3"
+                    class="w"
+                  />
+                  <rect x="30" y="74" width="20" height="12" rx="2" class="c" />
+                  <rect x="54" y="74" width="20" height="12" rx="2" class="c" />
+                  <rect x="78" y="74" width="20" height="12" rx="2" class="o" />
+                  <circle cx="110" cy="80" r="4" class="g" />
+                  <circle cx="122" cy="80" r="4" class="g" />
+                  <circle cx="80" cy="44" r="5" class="c" />
+                </svg>
+              )}
+              {it.id === "router" && (
+                <svg viewBox="0 0 160 110">
+                  <path d="M48 70V30M112 70V30" class="ant" />
+                  <path
+                    d="M64 30a22 22 0 0 1 32 0M70 38a13 13 0 0 1 20 0"
+                    class="wave"
+                  />
+                  <circle cx="80" cy="46" r="3" class="c" />
+                  <rect
+                    x="26"
+                    y="66"
+                    width="108"
+                    height="30"
+                    rx="8"
+                    class="d"
+                  />
+                  <circle cx="46" cy="81" r="3" class="c" />
+                  <circle cx="58" cy="81" r="3" class="c" />
+                  <circle cx="70" cy="81" r="3" class="c" />
+                  <circle cx="82" cy="81" r="3" class="g" />
+                </svg>
+              )}
+              {it.id === "ups" && (
+                <svg viewBox="0 0 160 110">
+                  <rect x="52" y="10" width="56" height="90" rx="8" class="d" />
+                  <rect x="60" y="20" width="40" height="22" rx="3" class="k" />
+                  <rect x="64" y="25" width="26" height="12" rx="1" class="c" />
+                  <path d="M90 28v6" class="ln-c" />
+                  <path d="M82 52l-8 14h10l-6 14" class="bolt" />
+                  <circle cx="80" cy="90" r="4" class="g" />
+                </svg>
+              )}
+              {it.id === "kprinter" && (
+                <svg viewBox="0 0 160 110">
+                  <path d="M58 12h44v36H58z" class="w" />
+                  <path d="M64 20h20M64 27h32M64 34h24" class="ln" />
+                  <rect x="64" y="38" width="32" height="6" rx="2" class="o" />
+                  <rect
+                    x="38"
+                    y="44"
+                    width="84"
+                    height="50"
+                    rx="10"
+                    class="d"
+                  />
+                  <rect x="54" y="42" width="52" height="6" rx="3" class="k" />
+                  <circle cx="108" cy="80" r="4" class="c" />
+                </svg>
+              )}
+            </div>
+            <div class="hw-copy">
+              <h3>
+                {it.title}
+                {it.optional && <span class="tag">Opcional</span>}
+              </h3>
+              <p>{it.text}</p>
+              <span class="hw-qty">{it.qty}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="hw-service">
+      <div>
+        <h3>Nosotros lo instalamos</h3>
+        <p>
+          Un técnico va a tu restaurante y deja todo conectado. Tú no tienes que
+          configurar nada. Te damos la cotización del equipo y la instalación
+          según el tamaño de tu local.
+        </p>
+        <a href="#demo" class="btn btn-cyan" data-magnetic
+          >Cotizar equipo e instalación</a
+        >
+      </div>
+      <ol>
+        {service.map(s => <li>{s}</li>)}
+      </ol>
+    </div>
+  </div>
+</section>
