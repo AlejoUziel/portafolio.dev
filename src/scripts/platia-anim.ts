@@ -449,7 +449,7 @@ function initReveals() {
   }
 
   const els = $$(
-    ".sec-head p, .problem-copy p, .guide, .step-copy p, .ticks li, .faq details, .demo-copy p, .demo-alt li, .form"
+    ".sec-head p, .problem-copy p, .guide, .step-copy p, .ticks li, .feat-group, .hw-item, .hw-service, .faq details, .demo-copy p, .demo-alt li, .form"
   );
   gsap.set(els, { autoAlpha: 0, y: 36 });
   ScrollTrigger.batch(els, {

@@ -12,11 +12,12 @@ if (form) {
   const whatsappText = () => {
     const d = new FormData(form);
     const lines = [
-      "Hola, quiero una demo de Platia.",
+      "Hola, quiero probar Platia.",
       `Nombre: ${d.get("nombre") || ""}`,
       `Restaurante: ${d.get("restaurante") || ""}`,
       `Teléfono: ${d.get("telefono") || ""}`,
       d.get("email") && `Correo: ${d.get("email")}`,
+      d.get("equipo") && `Equipo: ${d.get("equipo")}`,
       d.get("mensaje") && `Mensaje: ${d.get("mensaje")}`,
     ].filter(Boolean);
     return `${form.dataset.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;

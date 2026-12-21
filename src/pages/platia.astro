@@ -8,11 +8,15 @@ import MockTables from "@/components/platia/MockTables.astro";
 import MockDish from "@/components/platia/MockDish.astro";
 import MockKitchen from "@/components/platia/MockKitchen.astro";
 import MockCheckout from "@/components/platia/MockCheckout.astro";
+import Features from "@/components/platia/Features.astro";
+import Hardware from "@/components/platia/Hardware.astro";
 import { contact } from "@/data/landing";
 
+// Días de prueba gratis. Debe coincidir con TRIAL_DAYS del software.
+const trialDays = 14;
+
 const title = "Platia | Sistema para restaurantes en Honduras";
-const description =
-  "Pedidos en tablet, pantalla de cocina, cobro y factura con los datos del SAR. Platia sigue funcionando aunque se vaya el internet. Agenda una demo.";
+const description = `Pedidos en tablet, pantalla de cocina, cobro y factura con los datos del SAR. Platia sigue funcionando aunque se vaya el internet. Pruébalo ${trialDays} días gratis.`;
 
 const pains = [
   {
@@ -86,12 +90,12 @@ const plan = [
     text: "Llenas el formulario o nos escribes por WhatsApp. Te mostramos Platia con un menú como el tuyo.",
   },
   {
-    title: "Lo dejamos listo",
-    text: "Cargamos tu menú, tus mesas y tus datos de facturación, y conectamos tablets, cocina y caja.",
+    title: "Lo instalamos",
+    text: "Cargamos tu menú, tus mesas y tus datos de facturación. Instalamos tablets, pantalla de cocina, impresora y caja.",
   },
   {
-    title: "Tu equipo empieza a vender",
-    text: "Capacitamos a meseros, cocina y caja. Seguimos cerca las primeras semanas para resolver dudas.",
+    title: `Lo usas ${trialDays} días gratis`,
+    text: "Capacitamos a tu equipo y vendes con Platia en días reales. Si te convence, sigues con la suscripción; si no, no pagas el sistema.",
   },
 ];
 
@@ -101,8 +105,16 @@ const faqs = [
     a: "Es una suscripción mensual que depende de cuántos dispositivos y sucursales tengas. En la demo te damos el precio exacto para tu restaurante, sin compromiso.",
   },
   {
+    q: "¿Puedo probarlo antes de pagar?",
+    a: `Sí. Después de instalarlo tienes ${trialDays} días para usar Platia gratis con tus clientes de verdad, fines de semana incluidos. Si decides no seguir, no pagas la suscripción. El equipo que compres con nosotros es tuyo y sirve igual.`,
+  },
+  {
     q: "¿Tengo que comprar equipo nuevo?",
-    a: "No necesariamente. Platia funciona en el navegador, así que sirven tablets y computadoras que ya tengas, si son recientes. Para los tickets y facturas se usa una impresora térmica; si no tienes, te decimos cuál conviene.",
+    a: "No necesariamente. Platia funciona en el navegador, así que sirven tablets y computadoras que ya tengas, si son recientes. Si te falta algo (impresora térmica, gaveta, tablets, pantalla de cocina o UPS), te lo vendemos y lo instalamos.",
+  },
+  {
+    q: "¿Ustedes hacen la instalación?",
+    a: "Sí. Un técnico va a tu local, instala y conecta caja, impresora, gaveta, tablets, pantalla de cocina y la red WiFi de Platia, y capacita a tu equipo. La instalación se cotiza según el tamaño del local.",
   },
   {
     q: "¿Qué pasa si se va el internet?",
@@ -162,10 +174,12 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
       </a>
       <nav aria-label="Secciones">
         <a href="#como-funciona">Cómo funciona</a>
-        <a href="#beneficios">Beneficios</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#equipo">Equipo</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
-      <a href="#demo" class="btn btn-cyan btn-sm" data-magnetic>Agendar demo</a>
+      <a href="#demo" class="btn btn-cyan btn-sm" data-magnetic>Probar gratis</a
+      >
     </div>
   </header>
 
@@ -184,14 +198,15 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
           </p>
           <div class="cta-row">
             <a href="#demo" class="btn btn-cyan" data-magnetic
-              >Agendar una demo</a
+              >Pruébalo {trialDays} días gratis</a
             >
             <a href="#como-funciona" class="btn btn-ghost" data-magnetic
               >Ver cómo funciona</a
             >
           </div>
           <p class="reassure">
-            Demo sin compromiso. Te respondemos en menos de 24 horas.
+            Te lo instalamos y lo usas {trialDays} días sin pagar el sistema. Te respondemos
+            en menos de 24 horas.
           </p>
         </div>
 
@@ -379,6 +394,10 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
       </div>
     </section>
 
+    <Features />
+
+    <Hardware />
+
     <!-- Plan -->
     <section class="plan">
       <div class="wrap">
@@ -429,11 +448,13 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
       <div class="dots" aria-hidden="true"></div>
       <div class="wrap demo-in">
         <div class="demo-copy">
-          <h2>Mira Platia funcionando con un menú como el tuyo</h2>
+          <h2>Prueba Platia {trialDays} días en tu restaurante</h2>
           <p>
             Estamos abriendo cupos para los primeros restaurantes. Déjanos tus
-            datos y te contactamos para agendar una demo, sin compromiso.
+            datos: te mostramos Platia con un menú como el tuyo, te cotizamos el
+            equipo que te falte y lo instalamos para que lo pruebes gratis.
           </p>
+          <span class="trial-note">{trialDays} días gratis · sin tarjeta</span>
           <ul class="demo-alt">
             <li>
               <a href={contact.whatsapp} target="_blank" rel="noopener"
@@ -455,7 +476,7 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
           <input
             type="hidden"
             name="subject"
-            value="Platia: nueva solicitud de demo"
+            value="Platia: nueva solicitud de prueba"
           />
           <input type="hidden" name="from_name" value="Platia" />
           <input type="hidden" name="redirect" value={thanksUrl} />
@@ -512,6 +533,15 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
             />
           </div>
           <div class="field full">
+            <label for="pf-equipo">¿Tienes equipo?</label>
+            <select id="pf-equipo" name="equipo">
+              <option>Ya tengo computadora, tablets e impresora</option>
+              <option>Tengo parte del equipo</option>
+              <option>Necesito todo el equipo e instalación</option>
+              <option>No sé, quiero que me asesoren</option>
+            </select>
+          </div>
+          <div class="field full">
             <label for="pf-msg"
               >Mensaje <span class="opt">(opcional)</span></label
             >
@@ -523,7 +553,7 @@ const thanksUrl = new URL("/platia/?enviado=1#demo", Astro.site).href;
             ></textarea>
           </div>
           <button type="submit" class="btn btn-navy full" data-magnetic
-            >Quiero una demo</button
+            >Quiero probarlo gratis</button
           >
         </form>
       </div>
