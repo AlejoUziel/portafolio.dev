@@ -3,6 +3,7 @@ import { getEntry, render } from "astro:content";
 import LandingLayout from "@/layouts/LandingLayout.astro";
 import Nav from "@/components/landing/Nav.astro";
 import Pricing from "@/components/landing/Pricing.astro";
+import Certificates from "@/components/landing/Certificates.astro";
 import Contact from "@/components/landing/Contact.astro";
 import Footer from "@/components/landing/Footer.astro";
 import { landing } from "@/data/landing";
@@ -44,6 +45,8 @@ const { Content } = await render(about);
     <article class="prose">
       <Content />
     </article>
+
+    <Certificates />
 
     <Pricing />
     <Contact />
