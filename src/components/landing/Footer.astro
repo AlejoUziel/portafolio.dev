@@ -39,7 +39,13 @@ const year = new Date().getFullYear();
     </nav>
   </div>
 
-  <div class="mega" id="mega" role="img" aria-label="uziel.dev">
+  <div
+    class="mega"
+    id="mega"
+    data-cursor="lánzame"
+    role="img"
+    aria-label="uziel.dev"
+  >
     {
       letters.map(l => (
         <span class={l === "." ? "dot" : undefined} aria-hidden="true">
@@ -51,6 +57,9 @@ const year = new Date().getFullYear();
 
   <div class="footer-bottom mono">
     <span>Uziel — Desarrollador web © {year}</span>
+    <button type="button" class="mega-again mono" id="mega-again" hidden
+      >Soltar las letras ↓</button
+    >
     <a href="#top" class="magnetic">Volver arriba ↑</a>
   </div>
 </footer>

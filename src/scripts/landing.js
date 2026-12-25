@@ -1,5 +1,7 @@
 // Interacciones del sitio. Cada bloque revisa que sus elementos existan,
 // así el mismo script funciona en el home y en páginas como /posts/.
+import "./offer.js";
+import "./mega.js";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(hover: hover)").matches;
@@ -255,6 +257,7 @@ if (form) {
       `Hola Uziel, soy ${d.get("nombre") || "..."}.`,
       d.get("negocio") ? `Negocio: ${d.get("negocio")}` : "",
       `Me interesa: ${d.get("proyecto")}`,
+      d.get("descuento") ? `Tengo el descuento: ${d.get("descuento")}` : "",
       d.get("mensaje") ? `\n${d.get("mensaje")}` : "",
     ].filter(Boolean);
     window.open(
@@ -291,63 +294,4 @@ if (form) {
       btn.textContent = label;
     }
   });
-}
-/* ---------- footer gigante: ajustar al ancho + ola ---------- */
-const mega = $("#mega");
-if (mega) {
-  const letters = $$("span", mega);
-  const fit = () => {
-    mega.style.fontSize = "100px";
-    const w = letters.reduce((a, l) => a + l.offsetWidth, 0);
-    mega.style.fontSize = ((100 * mega.clientWidth) / w) * 0.8 + "px";
-  };
-  document.fonts.ready.then(fit);
-  addEventListener("resize", fit);
-
-  if (!reduce) {
-    const sc = letters.map(() => 1);
-    let inside = false;
-    mega.addEventListener("pointerenter", () => (inside = true));
-    mega.addEventListener("pointerleave", () => (inside = false));
-    const wave = () => {
-      letters.forEach((l, i) => {
-        let target = 1;
-        if (inside) {
-          const r = l.getBoundingClientRect();
-          target =
-            1 +
-            Math.max(
-              0,
-              0.35 - Math.abs(ptr.x - (r.left + r.width / 2)) / innerWidth
-            ) *
-              1.6;
-        }
-        sc[i] = lerp(sc[i], target, 0.15);
-        l.style.transform = `scaleY(${sc[i].toFixed(3)})`;
-      });
-      requestAnimationFrame(wave);
-    };
-    wave();
-    new IntersectionObserver(
-      ([e], o) => {
-        if (!e.isIntersecting) return;
-        letters.forEach((l, i) =>
-          l.animate(
-            [
-              { transform: "translateY(60%) rotate(8deg)", opacity: 0 },
-              { transform: "none", opacity: 1 },
-            ],
-            {
-              duration: 900,
-              delay: i * 70,
-              easing: "cubic-bezier(.2,.8,.2,1)",
-              fill: "backwards",
-            }
-          )
-        );
-        o.disconnect();
-      },
-      { threshold: 0.3 }
-    ).observe(mega);
-  }
 }

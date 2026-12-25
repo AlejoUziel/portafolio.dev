@@ -1053,6 +1053,148 @@ mark {
   margin-top: 40px;
 }
 
+/* oferta para rascar */
+.offer {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+.offer-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(48px, 6.4vw, 104px);
+  line-height: 0.95;
+  margin: 14px 0 20px;
+  text-transform: uppercase;
+}
+.offer-copy p {
+  font-size: 19px;
+  max-width: 40ch;
+  margin: 0 0 20px;
+}
+.offer-skip {
+  background: none;
+  border: 0;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.offer-skip:hover {
+  color: var(--acid);
+}
+.ticket {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 28px;
+  padding: 14px;
+  box-shadow: 10px 10px 0 var(--pink);
+  rotate: 2deg;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: rotate 0.7s var(--ease);
+}
+.ticket.is-open {
+  rotate: 0deg;
+}
+.ticket-area {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 14px;
+  min-height: clamp(300px, 32vw, 440px);
+  padding: 24px;
+}
+.ticket-num {
+  font-family: var(--display);
+  font-size: clamp(120px, 17vw, 260px);
+  line-height: 0.95;
+  margin: 0;
+  transition: scale 0.7s cubic-bezier(0.3, 1.6, 0.4, 1);
+}
+.ticket.is-covered .ticket-num {
+  scale: 0.86;
+}
+.ticket-num span {
+  color: var(--orange);
+}
+.ticket-text {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(17px, 1.6vw, 22px);
+}
+.ticket-area canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.6s;
+}
+.ticket.is-open canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+.ticket-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding: 16px 10px 4px;
+}
+.ticket.is-covered .ticket-foot {
+  visibility: hidden;
+}
+.ticket-foot b {
+  user-select: all;
+  -webkit-user-select: all;
+  font-size: 16px;
+}
+.crumb {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  z-index: 6;
+  pointer-events: none;
+}
+.has-offer .amount:has(.amount-off) .amount-full {
+  display: block;
+  font-size: 0.45em;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 0.65;
+  margin-bottom: 4px;
+}
+.amount-off:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.amount-off i {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--pink);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+.form .form-offer {
+  margin: 0;
+  opacity: 1;
+  color: var(--acid);
+}
+
 /* posts */
 .posts {
   display: grid;
@@ -1285,9 +1427,24 @@ textarea:focus {
 }
 .mega span {
   display: inline-block;
-  transform-origin: 50% 100%;
   transition: color 0.3s;
+}
+/* letras con gravedad (mega.js) */
+.mega.is-physics {
+  touch-action: pan-y;
+}
+.mega.is-physics span {
   will-change: transform;
+  touch-action: pan-y;
+}
+.mega-again {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+.mega-again:hover {
+  color: var(--orange);
 }
 .mega .dot {
   color: var(--orange);
@@ -1777,7 +1934,8 @@ textarea:focus {
   .price-pro {
     transform: none;
   }
-  .contact {
+  .contact,
+  .offer {
     grid-template-columns: 1fr;
   }
   .proj a {

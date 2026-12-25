@@ -1,0 +1,44 @@
+---
+import { offer } from "@/data/pricing";
+---
+
+{
+  offer.active && (
+    <section class="section offer" id="oferta">
+      <div class="offer-copy">
+        <span class="mono tag">OFERTA — SITIOS WEB</span>
+        <h2 class="offer-title reveal">
+          Rasca y mira
+          <br />
+          <span class="hl">tu descuento</span>
+        </h2>
+        <p>
+          Aplica en sitios web, reservas y tiendas en línea. Rasca la tarjeta y
+          tus precios se actualizan aquí mismo.
+        </p>
+        <button type="button" class="offer-skip mono" id="offer-skip" hidden>
+          Mostrar sin rascar
+        </button>
+      </div>
+
+      <div class="ticket" id="ticket" data-code={offer.code}>
+        <div class="ticket-area">
+          <p class="ticket-num">
+            {offer.percent}
+            <span>%</span>
+          </p>
+          <p class="ticket-text">de descuento en tu sitio web</p>
+          <canvas aria-hidden="true" hidden />
+        </div>
+        <div class="ticket-foot">
+          <span class="mono">
+            Código <b>{offer.code}</b>
+          </span>
+          <a href="?plan=sitio#contacto" data-plan="sitio" class="btn btn-ink">
+            Usar mi {offer.percent}% <span class="arr">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}

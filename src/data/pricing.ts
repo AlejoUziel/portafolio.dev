@@ -97,4 +97,19 @@ export const projectTypes: ProjectType[] = [
   },
 ];
 
+/** Oferta de la tarjeta para rascar. Con `active: false` desaparece del sitio. */
+export const offer = {
+  active: true,
+  percent: 20,
+  code: "UZIEL20",
+  /** Tipos de proyecto (id) en los que aplica. */
+  appliesTo: ["sitio", "reservas"],
+};
+
+export const hasOffer = (p: ProjectType) =>
+  offer.active && offer.appliesTo.includes(p.id);
+
+export const offerPrice = (n: number) =>
+  Math.round(n * (1 - offer.percent / 100));
+
 export const formatPrice = (n: number) => `L ${n.toLocaleString("en-US")}`;

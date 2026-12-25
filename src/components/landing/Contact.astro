@@ -1,6 +1,6 @@
 ---
 import { contact } from "@/data/landing";
-import { projectTypes } from "@/data/pricing";
+import { projectTypes, offer } from "@/data/pricing";
 
 // Web3Forms entrega el mensaje a tu correo sin backend. Con JS se envía sin
 // salir de la página; sin JS, Web3Forms redirige de vuelta con ?enviado=1.
@@ -50,6 +50,21 @@ const thanksUrl = new URL(
       autocomplete="off"
       aria-hidden="true"
     />
+
+    {
+      offer.active && (
+        <p class="form-offer mono full-row" data-offer-show hidden>
+          ✓ {offer.percent}% de descuento en tu sitio web · {offer.code}
+          <input
+            type="hidden"
+            name="descuento"
+            value={`${offer.percent}% (${offer.code})`}
+            data-offer-field
+            disabled
+          />
+        </p>
+      )
+    }
 
     <p class="form-ok" id="form-ok" role="status" hidden>
       ¡Gracias! Tu mensaje fue enviado. Te contactaré muy pronto.
